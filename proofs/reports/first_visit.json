@@ -1,0 +1,22 @@
+{
+  "name": "first_visit",
+  "passed": true,
+  "conditions": {
+    "connection": "10 Mbit/s, 40 ms for each request, simulated by Chrome",
+    "goal": "at most 300000 bytes, and 2.0 seconds for each page",
+    "visit": "nothing stored before. The sign-in page, then the start page"
+  },
+  "sample_size": 1,
+  "results": {
+    "bytes": 91702,
+    "seconds_until_sign_in_works": 0.41,
+    "seconds_until_a_question_can_be_typed": 0.44
+  },
+  "made_with": {
+    "commit": "2c92b7da186b12a51e3bbc9bc36f5cb538bd94e2",
+    "uncommitted_changes": true,
+    "date": "2027-01-01",
+    "machine": "Windows AMD64, 12 threads",
+    "python": "3.14.7"
+  }
+}

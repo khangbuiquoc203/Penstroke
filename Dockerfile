@@ -10,6 +10,12 @@ ENV PATH=/app/.venv/bin:$PATH \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 RUN useradd --system --no-create-home --uid 10001 penstroke
+# Nothing here needs these packages, and they have known problems without a fix. The package
+# manager refuses to remove them, because a full Debian system needs them: first programs, then
+# libraries that only those programs and unused parts of Python load. docs/decisions/0023-images.md
+RUN dpkg --purge --force-all \
+    perl-base util-linux bsdutils mount login login.defs passwd \
+    libsqlite3-0 libblkid1 libmount1 libsmartcols1 liblastlog2-2 libuuid1
 COPY LICENSE NOTICE ./
 
 FROM base AS libraries

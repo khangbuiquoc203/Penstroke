@@ -177,7 +177,7 @@ function watch(card, wait = 300) {
   if (card.dataset.status !== "approved") return;
   setTimeout(async () => {
     const reply = await get(`/proposals/${card.dataset.proposal}`).catch(() => null);
-    const text = reply?.ok ? await reply.clone().text() : "";
+    const text = reply?.ok ? await reply.clone().text().catch(() => "") : "";
     if (text && !text.includes('data-status="approved"')) await show(card, reply);
     else watch(card, Math.min(wait * 2, 30000));
   }, wait);
@@ -228,6 +228,9 @@ if (form) setUpAsking(form);
 document.querySelectorAll('.result[data-kind="working"]').forEach(follow);
 
 // Start at the latest message, but never move somebody who came for another one, or came back.
+// Only once everything is loaded: Safari runs this script before the styles are in place.
 if (!location.hash && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
-  document.querySelector("article:last-of-type:not(:first-of-type)")?.scrollIntoView();
+  addEventListener("load", () => {
+    document.querySelector("article:last-of-type:not(:first-of-type)")?.scrollIntoView();
+  });
 }

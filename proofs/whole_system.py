@@ -27,6 +27,7 @@ from proofs.serving import SIGNING_KEY, issuer, open_socket, run_tools_server, s
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator, Iterator
+    from pathlib import Path
 
     from penstroke.model_gateway.gateway import Provider as ModelProvider
     from penstroke.test_sign_in.app import Person
@@ -34,6 +35,10 @@ if TYPE_CHECKING:
     from proofs.throwaway import Database
 
 _AT_ONCE = 8  # questions, as in production
+
+# With one, the front door speaks HTTPS. Safari's engine keeps our cookies only then: unlike the
+# others, it does not accept a "Secure" cookie from http://localhost.
+CERTIFICATE: Path | None = None
 
 
 @dataclass(frozen=True)
@@ -56,7 +61,8 @@ async def run_everything(
     """Start front door, test sign-in, tools server, one agent worker and one action service."""
     door, door_port = open_socket()
     sign_in, sign_in_port = open_socket()
-    addresses = Addresses(f"http://localhost:{door_port}", {person.company for person in people})
+    scheme = "https" if CERTIFICATE else "http"
+    addresses = Addresses(f"{scheme}://localhost:{door_port}", {one.company for one in people})
     callbacks = {f"{address}/sign-in/callback": slug for address, slug in addresses.all().items()}
     issuer_address = f"http://localhost:{sign_in_port}"
     sessions = Sessions(derive_secret(SIGNING_KEY, "session"))
@@ -88,7 +94,7 @@ async def run_everything(
             asyncio.create_task(act_until_stopped(actor_connections, actor_url)),
         ]
         try:
-            async with serve(app, door):
+            async with serve(app, door, CERTIFICATE):
                 yield WholeSystem(addresses, sessions, door_port)
         finally:
             for task in working:
