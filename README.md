@@ -7,11 +7,15 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-blue.svg)](LICENSE)
 ![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)
 
-| A question | A request |
-| --- | --- |
-| ![The answer "You get 3 weeks (15 days) of paid vacation every year", with a link to the handbook page it came from](docs/images/answer.png) | ![A card for vacation from 9 to 11 August 2027: 3 working days, 15 left before, 12 after, with the buttons Reject and Confirm](docs/images/leave-card.png) |
-
 Penstroke is a self-hosted assistant for employees, and one installation can serve many companies. It is built on one rule: **the model can read and propose, but it can never decide or act.** That holds even if someone takes full control of the model, and there is [a test for it](proofs/attack/README.md).
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/leave-card-dark.png"><img src="docs/images/leave-card.png" alt="A conversation with a card for vacation from 9 to 11 August 2027: 3 working days, 15 left before, 12 after. Nothing is recorded until you confirm. The buttons Reject and Confirm look the same."></picture>
+
+| A question, answered with its source | The same card on a phone |
+| --- | --- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/answer-dark.png"><img src="docs/images/answer.png" alt="The answer: You get 3 weeks (15 days) of paid vacation every year, with a link to the handbook page Vacation and Sick Leave" width="640"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/phone-dark.png"><img src="docs/images/phone.png" alt="The card for vacation on a narrow screen, with both buttons side by side" width="215"></picture> |
+
+Not mock-ups: a free 7B model on one graphics card wrote this answer and read this request.
 
 > [!WARNING]
 > **Penstroke is alpha. Do not use it with real company data yet.** It has only a test sign-in, where anyone can be any sample person. [What is missing](#is-it-ready-for-my-company)
@@ -62,6 +66,17 @@ Each part has its own database account with only the permissions it needs. Postg
 
 Read [the design](docs/architecture.md), or [why each choice was made](docs/decisions/), with the best argument against it.
 
+## What people see
+
+- **Answers with sources.** Every statement links to the passage it came from, as it was when the answer was written.
+- **Decisions without a push.** "Reject" and "Confirm" have the same size and color, warnings stand above them, and the key that sends a question never decides.
+- **No dead ends.** If there is no answer, no handbook, no model or no connection, the page says so and what to do next.
+- **Their own history.** Earlier conversations stand beside the page, and one tap away on a phone.
+- **Light and dark**, as the device says or as the person chooses.
+- **Everything with the keyboard.** An automatic check finds no fault against WCAG 2.2 level AA on any screen. Such a check sees only part of the rules, and nobody has tried it with a screen reader yet.
+
+The page loads nothing from other servers and has no tracking. It is built on [Basecoat](https://basecoatui.com), and there is nothing to compile. [Why](docs/decisions/0022-design-kit.md)
+
 ## What we can show
 
 Every claim links to a test or a saved report, and each protection has a control: a test that removes it and must then fail. These are the main results. [All claims, with their limits](docs/claims.md) · [Run the proofs yourself](docs/verify.md)
@@ -90,6 +105,7 @@ Not yet. This is what stands between this version and real use:
 | Backups and a tested restore | Yours to set up. None are made | v0.2 |
 | Alarms and cost limits | Errors go to the log. Questions are limited, money is not | v0.2 |
 | More than one server or region | One machine | v0.3 |
+| A trial with a screen reader and on real phones | Checked by machine, and by keyboard in Chrome only | Before the first release |
 | A review by independent people | Security-critical code still waits for one | Before the first release |
 
 It also does not connect to your HR system, does not ask a manager to approve, and does not handle handbook pages that only some employees may read. It refuses to publish pages marked as restricted. Only English has been measured.
