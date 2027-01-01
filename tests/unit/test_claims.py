@@ -14,7 +14,7 @@ NEEDS_PROOF = {"Tested", "Measured"}
 # These two need several regions, which the design plans for a later stage.
 NOT_YET = {"INV-6", "INV-10"}
 PRIVATE = re.compile(r"(?<![\w/-])(specs/|\.specify\b|\.claude\b)|\b(FR|SC)-\d{3}\b|\bT[01]\d{2}\b")
-LINK = re.compile(r"\]\(([^)\s]+)\)")
+LINK = re.compile(r"""(?:\]\(|\bsrc(?:set)?=")([^)\s"]+)[)"]""")
 
 
 def _public_files() -> list[Path]:
@@ -127,5 +127,6 @@ def test_these_checks_notice_mistakes() -> None:
         "nowhere.md",
         "architecture.md#no-such-heading",
     ]
+    assert broken_links(page, '<img src="a.png"><source srcset="b.png">') == ["a.png", "b.png"]
     assert "two options" in missing_in_decision("## Options\n\n| One |\n| --- |\n| A |\n")
     assert PRIVATE.search("see specs/001") and PRIVATE.search("(FR-012)")  # noqa: PT018
