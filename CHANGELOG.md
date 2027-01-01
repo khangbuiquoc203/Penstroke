@@ -42,6 +42,8 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 
 ### Fixed
 
+- Safari showed the wrong place of a conversation with several questions, far above the new one.
+- A confirmed card stopped looking for its result when one reply broke off, until the page was loaded again.
 - A weekday beside a date, as in "Monday 9 August", no longer leads a small model to the wrong day. Code now looks the date up. Before, such a request often ended in a question back instead of a card.
 - A file that does not exist under `/static` is now "not found" instead of an internal error.
 
