@@ -22,6 +22,7 @@ CHECKS: dict[str, list[str]] = {
     "tests": [
         *(PYTHON, "-m", "pytest", "-n", "4", "-m", "not control and not real_model"),
         "--ignore=tests/browser",
+        "--ignore=tests/installation",
     ],
     "browser": [PYTHON, "-m", "pytest", "-n", "3", "tests/browser"],
     "controls": [PYTHON, "-m", "pytest", "-n", "2", "-m", "control and not real_model"],

@@ -52,10 +52,12 @@ def _pages(system: WholeSystem, screens: dict[str, str], page: Page) -> Iterator
 def test_no_screen_has_a_known_fault(
     system: WholeSystem,
     screens: dict[str, str],
-    chrome: Browser,
+    browser: Browser,
     appearance: Literal["light", "dark"],
 ) -> None:
-    context = chrome.new_context(color_scheme=appearance, reduced_motion="reduce")
+    context = browser.new_context(
+        color_scheme=appearance, reduced_motion="reduce", ignore_https_errors=True
+    )
     broken = watch(context)
     page = context.new_page()
     found = {name: faults(page) for name in _pages(system, screens, page)}
@@ -87,14 +89,21 @@ def test_targets_are_large_enough(system: WholeSystem, screens: dict[str, str], 
 
 def _reach(page: Page, name: str) -> None:
     """Press Tab until the element with this name has the focus, and see that this is visible."""
+    # Safari leaves links out, unless the person presses Option too or changes a setting. Its
+    # engine here knows neither, so links get the focus directly. docs/accessibility.md says so.
+    engine = page.context.browser.browser_type.name if page.context.browser else ""
+    link = page.get_by_role("link", name=name)
     for _ in range(40):
         page.keyboard.press("Tab")
+        if engine == "webkit" and link.count():
+            link.first.focus()
         here = page.evaluate(
             "() => { const at = document.activeElement, look = getComputedStyle(at);"
+            " if (at === document.body) return null;"
             " return [at.getAttribute('aria-label') ?? at.labels?.[0]?.textContent"
             " ?? at.textContent, look.outlineStyle !== 'none' || look.boxShadow !== 'none']; }"
         )
-        if name in here[0]:
+        if here and name in here[0]:
             assert here[1], f"nobody sees that {name} has the focus"
             return
     pytest.fail(f"Tab never reached {name}")

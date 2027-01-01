@@ -54,7 +54,7 @@ def test_on_a_phone_one_button_opens_it(system: WholeSystem, page: Page) -> None
     own = page.get_by_role("navigation", name="Your conversations")
     opener = page.get_by_role("button", name="Conversations")
     expect(own).to_be_hidden()
-    opener.click()
+    opener.press("Enter")  # a click gives no focus to a button in Safari
     expect(own).to_be_visible()
     assert not is_too_wide(page)
     page.keyboard.press("Escape")

@@ -13,7 +13,7 @@ from penstroke.front_door import limits, pages, security, sign_in
 from penstroke.model_gateway.scripted import ScriptedModel, answer, understanding
 from proofs.throwaway import new_database
 from proofs.whole_system import everything_in_background
-from tests.browser.conftest import chrome, unwatched_page
+from tests.browser.conftest import browser, browser_name, unwatched_page
 from tests.browser.test_question import HOSTILE, PEOPLE, _ask, _sign_in, clef
 from tests.contract import test_http
 from tests.handbooks import add_company
@@ -30,7 +30,13 @@ if TYPE_CHECKING:
     from penstroke.model_gateway.gateway import Request
     from proofs.throwaway import Database
 
-__all__ = ["chrome", "clef", "tracing_server", "unwatched_page"]  # fixtures
+__all__ = [
+    "browser",
+    "browser_name",
+    "clef",
+    "tracing_server",
+    "unwatched_page",
+]  # fixtures
 
 pytestmark = pytest.mark.control
 
