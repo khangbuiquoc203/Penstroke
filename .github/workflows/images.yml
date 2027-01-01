@@ -1,0 +1,36 @@
+name: images
+
+# Known security problems in everything that an installation starts. It fails as soon as there is a
+# fix for a critical or high one in our images, also when nothing here has changed.
+on:
+  push:
+    branches: [main]
+    paths: &what-is-shipped
+      - Dockerfile
+      - compose.yaml
+      - uv.lock
+      - scripts/scan_images.py
+      - .github/workflows/images.yml
+  pull_request:
+    paths: *what-is-shipped
+  schedule:
+    - cron: "23 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.12.19
+      - run: uv sync --locked
+      - run: docker compose --env-file .env.example build
+      - run: docker compose --env-file .env.example pull database
+      - run: uv run --no-sync python -m scripts.scan_images

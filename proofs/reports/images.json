@@ -1,0 +1,1599 @@
+{
+  "name": "images",
+  "passed": true,
+  "conditions": {
+    "scanner": "anchore/grype@sha256:4a04a5aa499cf7b31034a7a64adc098d642ab35b76535db878503dfacf8e9a77",
+    "goal": "no critical or high problem in our images for which a fix exists"
+  },
+  "sample_size": 7,
+  "results": {
+    "found": {
+      "penstroke-action-service": {
+        "Medium": 48,
+        "Negligible": 40,
+        "High": 22,
+        "Low": 9
+      },
+      "penstroke-agent-worker": {
+        "Medium": 48,
+        "Negligible": 40,
+        "High": 22,
+        "Low": 9
+      },
+      "penstroke-front-door": {
+        "Medium": 48,
+        "Negligible": 40,
+        "High": 22,
+        "Low": 9
+      },
+      "penstroke-ops": {
+        "Medium": 49,
+        "Negligible": 40,
+        "High": 22,
+        "Low": 9
+      },
+      "penstroke-test-sign-in": {
+        "Medium": 48,
+        "Negligible": 40,
+        "High": 22,
+        "Low": 9
+      },
+      "penstroke-tools-server": {
+        "Medium": 49,
+        "Negligible": 40,
+        "High": 22,
+        "Low": 9
+      },
+      "pgvector/pgvector:1.0.0-pg18@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d": {
+        "Medium": 186,
+        "High": 127,
+        "Negligible": 118,
+        "Low": 43,
+        "Critical": 9,
+        "Unknown": 8
+      }
+    },
+    "waiting_for_the_publisher": [
+      "CVE-2026-136270",
+      "CVE-2026-150246",
+      "CVE-2026-84243"
+    ],
+    "critical_and_high": [
+      {
+        "id": "CVE-2025-69720",
+        "package": "libncursesw6 6.5+20250216-2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2025-69720",
+        "package": "libtinfo6 6.5+20250216-2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2025-69720",
+        "package": "ncurses-base 6.5+20250216-2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2025-69720",
+        "package": "ncurses-bin 6.5+20250216-2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-102010",
+        "package": "gcc-14-base 14.2.0-19",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-102010",
+        "package": "libgcc-s1 14.2.0-19",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-102010",
+        "package": "libstdc++6 14.2.0-19",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-107161",
+        "package": "libsasl2-2 2.1.28+dfsg1-9",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-107161",
+        "package": "libsasl2-modules-db 2.1.28+dfsg1-9",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-107778",
+        "package": "libgssapi-krb5-2 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-107778",
+        "package": "libk5crypto3 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-107778",
+        "package": "libkrb5-3 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-107778",
+        "package": "libkrb5support0 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-119373",
+        "package": "libsqlite3-0 3.46.1-7+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-119374",
+        "package": "libsqlite3-0 3.46.1-7+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-119379",
+        "package": "libsqlite3-0 3.46.1-7+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-119586",
+        "package": "libsqlite3-0 3.46.1-7+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-120664",
+        "package": "libssl3t64 3.5.10-1~deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-120664",
+        "package": "openssl 3.5.10-1~deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-120664",
+        "package": "openssl-provider-legacy 3.5.10-1~deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-136270",
+        "package": "libc-bin 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": "2.41-12+deb13u6",
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-136270",
+        "package": "libc-l10n 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": "2.41-12+deb13u6",
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-136270",
+        "package": "libc6 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": "2.41-12+deb13u6",
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-136270",
+        "package": "locales 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": "2.41-12+deb13u6",
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-137326",
+        "package": "libicu76 76.1-4",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-137717",
+        "package": "libgssapi-krb5-2 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-137717",
+        "package": "libk5crypto3 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-137717",
+        "package": "libkrb5-3 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-137717",
+        "package": "libkrb5support0 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-144713",
+        "package": "libgssapi-krb5-2 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-144713",
+        "package": "libk5crypto3 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-144713",
+        "package": "libkrb5-3 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-144713",
+        "package": "libkrb5support0 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-144714",
+        "package": "libgssapi-krb5-2 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-144714",
+        "package": "libk5crypto3 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-144714",
+        "package": "libkrb5-3 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-144714",
+        "package": "libkrb5support0 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-144715",
+        "package": "libgssapi-krb5-2 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-144715",
+        "package": "libk5crypto3 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-144715",
+        "package": "libkrb5-3 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-144715",
+        "package": "libkrb5support0 1.21.3-5+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-146837",
+        "package": "libc-bin 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-146837",
+        "package": "libc-bin 2.41-12+deb13u6",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server"
+        ]
+      },
+      {
+        "id": "CVE-2026-146837",
+        "package": "libc-l10n 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-146837",
+        "package": "libc6 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-146837",
+        "package": "libc6 2.41-12+deb13u6",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server"
+        ]
+      },
+      {
+        "id": "CVE-2026-146837",
+        "package": "locales 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-146838",
+        "package": "libc-bin 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-146838",
+        "package": "libc-bin 2.41-12+deb13u6",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server"
+        ]
+      },
+      {
+        "id": "CVE-2026-146838",
+        "package": "libc-l10n 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-146838",
+        "package": "libc6 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-146838",
+        "package": "libc6 2.41-12+deb13u6",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server"
+        ]
+      },
+      {
+        "id": "CVE-2026-146838",
+        "package": "locales 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-148636",
+        "package": "libperl5.40 5.40.1-6+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-148636",
+        "package": "perl 5.40.1-6+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-148636",
+        "package": "perl-base 5.40.1-6+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-148636",
+        "package": "perl-modules-5.40 5.40.1-6+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-150246",
+        "package": "login.defs 1:4.17.4-2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": "1:4.17.5-0+deb13u1",
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-150246",
+        "package": "passwd 1:4.17.4-2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": "1:4.17.5-0+deb13u1",
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-151128",
+        "package": "libperl5.40 5.40.1-6+deb13u1",
+        "severity": "Critical",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-151128",
+        "package": "perl 5.40.1-6+deb13u1",
+        "severity": "Critical",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-151128",
+        "package": "perl-base 5.40.1-6+deb13u1",
+        "severity": "Critical",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-151128",
+        "package": "perl-modules-5.40 5.40.1-6+deb13u1",
+        "severity": "Critical",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-151129",
+        "package": "libperl5.40 5.40.1-6+deb13u1",
+        "severity": "Critical",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-151129",
+        "package": "perl 5.40.1-6+deb13u1",
+        "severity": "Critical",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-151129",
+        "package": "perl-base 5.40.1-6+deb13u1",
+        "severity": "Critical",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-151129",
+        "package": "perl-modules-5.40 5.40.1-6+deb13u1",
+        "severity": "Critical",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-154739",
+        "package": "libsqlite3-0 3.46.1-7+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-154740",
+        "package": "libsqlite3-0 3.46.1-7+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-159452",
+        "package": "libsqlite3-0 3.46.1-7+deb13u2",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-24882",
+        "package": "dirmngr 2.4.7-21+deb13u1+b5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-24882",
+        "package": "gnupg 2.4.7-21+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-24882",
+        "package": "gnupg-l10n 2.4.7-21+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-24882",
+        "package": "gpg 2.4.7-21+deb13u1+b5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-24882",
+        "package": "gpg-agent 2.4.7-21+deb13u1+b5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-24882",
+        "package": "gpgconf 2.4.7-21+deb13u1+b5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-24882",
+        "package": "gpgsm 2.4.7-21+deb13u1+b5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-54369",
+        "package": "libacl1 2.3.2-2+b1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-54370",
+        "package": "libacl1 2.3.2-2+b1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-6653",
+        "package": "libxml2 2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+        "severity": "Critical",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-72896",
+        "package": "libssl3t64 3.5.10-1~deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-72896",
+        "package": "openssl 3.5.10-1~deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-72896",
+        "package": "openssl-provider-legacy 3.5.10-1~deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-74860",
+        "package": "libxml2 2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-76642",
+        "package": "bsdutils 1:2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-76642",
+        "package": "libblkid1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-76642",
+        "package": "liblastlog2-2 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-76642",
+        "package": "libmount1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-76642",
+        "package": "libsmartcols1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-76642",
+        "package": "libuuid1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-76642",
+        "package": "login 1:4.16.0-2+really2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-76642",
+        "package": "mount 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-76642",
+        "package": "util-linux 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78408",
+        "package": "bsdutils 1:2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78408",
+        "package": "libblkid1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78408",
+        "package": "liblastlog2-2 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78408",
+        "package": "libmount1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78408",
+        "package": "libsmartcols1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78408",
+        "package": "libuuid1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78408",
+        "package": "login 1:4.16.0-2+really2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78408",
+        "package": "mount 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78408",
+        "package": "util-linux 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78409",
+        "package": "bsdutils 1:2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78409",
+        "package": "libblkid1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78409",
+        "package": "liblastlog2-2 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78409",
+        "package": "libmount1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78409",
+        "package": "libsmartcols1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78409",
+        "package": "libuuid1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78409",
+        "package": "login 1:4.16.0-2+really2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78409",
+        "package": "mount 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78409",
+        "package": "util-linux 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78410",
+        "package": "bsdutils 1:2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78410",
+        "package": "libblkid1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78410",
+        "package": "liblastlog2-2 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78410",
+        "package": "libmount1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78410",
+        "package": "libsmartcols1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78410",
+        "package": "libuuid1 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78410",
+        "package": "login 1:4.16.0-2+really2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78410",
+        "package": "mount 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-78410",
+        "package": "util-linux 2.41.5-0+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-82560",
+        "package": "libperl5.40 5.40.1-6+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-82560",
+        "package": "perl 5.40.1-6+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-82560",
+        "package": "perl-base 5.40.1-6+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-82560",
+        "package": "perl-modules-5.40 5.40.1-6+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-84243",
+        "package": "libc-bin 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": "2.41-12+deb13u6",
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-84243",
+        "package": "libc-l10n 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": "2.41-12+deb13u6",
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-84243",
+        "package": "libc6 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": "2.41-12+deb13u6",
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-84243",
+        "package": "locales 2.41-12+deb13u5",
+        "severity": "High",
+        "kind": "deb",
+        "fix": "2.41-12+deb13u6",
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-86138",
+        "package": "libxml2 2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-86140",
+        "package": "libxml2 2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-86142",
+        "package": "libxml2 2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-86143",
+        "package": "libxml2 2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-86144",
+        "package": "libxml2 2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-9538",
+        "package": "libperl5.40 5.40.1-6+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-9538",
+        "package": "perl 5.40.1-6+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-9538",
+        "package": "perl-base 5.40.1-6+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-9538",
+        "package": "perl-modules-5.40 5.40.1-6+deb13u1",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-95619",
+        "package": "gcc-14-base 14.2.0-19",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-95619",
+        "package": "libgcc-s1 14.2.0-19",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      },
+      {
+        "id": "CVE-2026-95619",
+        "package": "libstdc++6 14.2.0-19",
+        "severity": "High",
+        "kind": "deb",
+        "fix": null,
+        "images": [
+          "penstroke-action-service",
+          "penstroke-agent-worker",
+          "penstroke-front-door",
+          "penstroke-ops",
+          "penstroke-test-sign-in",
+          "penstroke-tools-server",
+          "pgvector/pgvector:1.0.0-pg18"
+        ]
+      }
+    ]
+  },
+  "made_with": {
+    "commit": "2c92b7da186b12a51e3bbc9bc36f5cb538bd94e2",
+    "uncommitted_changes": true,
+    "date": "2027-01-01",
+    "machine": "Windows AMD64, 12 threads",
+    "python": "3.14.7"
+  }
+}
