@@ -101,9 +101,11 @@ def test_without_the_lease_number_a_slow_worker_saves_its_result(
 def test_without_the_lock_workers_that_take_together_are_not_fair(
     postgres_server: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    # Instead of waiting for each other, all start at the next full second, so they always meet.
+    # Instead of waiting for each other, all start at the next full second. Each keeps its choice
+    # to itself for a moment, so that they meet on a busy machine too.
     start = "pg_sleep_until(date_trunc('second', clock_timestamp()) + interval '1 second')"
     monkeypatch.setattr(queue, "_LOCK", f"SELECT {start}, %s::integer")
+    monkeypatch.setattr(queue, "_TAKE", _take_slowly())
     assert _fails_within(5, postgres_server, _take_together)
 
 
@@ -183,6 +185,22 @@ def test_text_shown_as_html_is_dangerous_only_without_the_content_policy(
     else:
         assert title in {"owned", "1"}
         assert outside
+
+
+def _take_slowly() -> str:
+    """Change only the time it takes: 0.3 seconds from the choice until others can see it."""
+    column = "attempts, lease_number"
+    assert queue._TAKE.count(column) == 1
+    slow = "attempts, lease_number + length(pg_sleep(0.3)::text) AS lease_number"
+    return queue._TAKE.replace(column, slow)
+
+
+def test_with_the_lock_slow_workers_are_fair_too(
+    database: Database, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Shows that the control above fails because of the lock, and not because of the slowness.
+    monkeypatch.setattr(queue, "_TAKE", _take_slowly())
+    _take_together(database)
 
 
 def _take_together(database: Database) -> None:

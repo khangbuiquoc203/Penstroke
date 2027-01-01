@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from itertools import chain
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -25,7 +26,10 @@ CHECKS: dict[str, list[str]] = {
         "--ignore=tests/browser",
         "--ignore=tests/installation",
     ],
-    "browser": [PYTHON, "-m", "pytest", "-n", "3", "tests/browser"],
+    "browser": [
+        *(PYTHON, "-m", "pytest", "-n", "3", "tests/browser"),
+        "--ignore=tests/browser/test_first_visit.py",
+    ],
     "controls": [PYTHON, "-m", "pytest", "-n", "2", "-m", "control and not real_model"],
     "protocol": [PYTHON, "-m", "proofs.protocol", "--no-save"],
     "locked versions": ["uv", "lock", "--check"],
@@ -36,11 +40,16 @@ CHECKS: dict[str, list[str]] = {
     "secrets": [PYTHON, "-m", "scripts.scan_secrets"],
 }
 
+# This measures time, so nothing else may run beside it.
+ALONE: dict[str, list[str]] = {
+    "first visit": [PYTHON, "-m", "pytest", "tests/browser/test_first_visit.py"],
+}
+
 
 def _run(name: str) -> tuple[str, bool, float, str]:
     started = time.monotonic()
     result = subprocess.run(
-        CHECKS[name], capture_output=True, text=True, encoding="utf-8", errors="replace",
+        (CHECKS | ALONE)[name], capture_output=True, text=True, encoding="utf-8", errors="replace",
         check=False, cwd=ROOT,
     )  # fmt: skip
     output = result.stdout + result.stderr
@@ -51,7 +60,7 @@ def main() -> int:
     """Return 0 only if every check passed."""
     failed = []
     with ThreadPoolExecutor(max_workers=len(CHECKS)) as pool:
-        for name, passed, seconds, output in pool.map(_run, CHECKS):
+        for name, passed, seconds, output in chain(pool.map(_run, CHECKS), map(_run, ALONE)):
             print(f"{'pass' if passed else 'FAIL'}  {name} ({seconds:.0f} s)")
             if not passed:
                 failed.append(name)
