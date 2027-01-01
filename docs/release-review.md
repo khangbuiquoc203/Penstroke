@@ -24,7 +24,7 @@ Compared on 2027-01-01, by the agent that also wrote most of the code. No second
 | The model proposes, a person decides | Kept. The worker has no way to the service that acts, and no credential to decide |
 | Every effect happens once | Kept. Tested by stopping parts and the database at any moment, and by trying every order of events |
 | Finished means proven | Kept for what [the claims](claims.md) list. An agent read the model's answers, and no person has checked its notes |
-| "Best" means best of what was compared | Each of the 23 records has the options, the best argument against the choice, and its sources or a sentence that there are none |
+| "Best" means best of what was compared | Each of the 24 records has the options, the best argument against the choice, and its sources or a sentence that there are none |
 | As simple as it can be | Kept. Four kinds of process and one store |
 | Open and honest | Kept, with the gaps below |
 | Security-critical changes are reviewed by a person | **Not kept.** See the first gap |
