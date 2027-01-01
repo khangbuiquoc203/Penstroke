@@ -268,7 +268,7 @@ def test_every_file_a_page_names_exists(database: Database) -> None:
     async def steps(app: ASGIApp) -> None:
         visitor = _signed_in(app)
         files = re.findall(r'(?:href|src)="(/static/[^"]+)"', (await visitor.get("/")).text)
-        assert {file.rpartition(".")[2] for file in files} == {"css", "js", "svg"}
+        assert {file.rpartition(".")[2] for file in files} == {"css", "ico", "js", "png", "svg"}
         for file in files:
             assert (await visitor.get(file)).status_code == 200
 
@@ -631,7 +631,8 @@ def test_files_are_compressed_and_kept_but_pages_are_not(database: Database) -> 
 
 def test_files_hold_nothing_but_the_look(database: Database) -> None:
     assert {path.name for path in LOOK.iterdir()} == {
-        "app.js", "icon.svg", "kit.css", "site.css", "sources.toml", "theme.js",
+        "app.js", "apple-touch-icon.png", "favicon.ico", "favicon.svg", "kit.css", "logo-dark.svg",
+        "logo.svg", "site.css", "sources.toml", "theme.js",
     }  # fmt: skip
 
     async def steps(app: ASGIApp) -> None:

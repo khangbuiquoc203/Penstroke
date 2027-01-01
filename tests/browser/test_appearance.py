@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 import pytest
 from playwright.sync_api import expect
@@ -15,7 +15,7 @@ from tests.screens import PEOPLE
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from playwright.sync_api import Page
+    from playwright.sync_api import Page, Response
 
     from proofs.throwaway import Database
     from proofs.whole_system import WholeSystem
@@ -29,6 +29,30 @@ def system(database: Database, screens: dict[str, str]) -> Iterator[WholeSystem]
     assert screens
     with everything_in_background(database, ScriptedModel(lambda _: ""), PEOPLE) as running:
         yield running
+
+
+@pytest.mark.parametrize(("scheme", "file"), [("light", "logo.svg"), ("dark", "logo-dark.svg")])
+def test_the_logo_fits_the_background(
+    system: WholeSystem, page: Page, scheme: Literal["light", "dark"], file: str
+) -> None:
+    page.emulate_media(color_scheme=scheme)
+    fetched: dict[str, int] = {}
+
+    def keep(reply: Response) -> None:
+        fetched.setdefault(reply.url, reply.status)
+
+    page.on("response", keep)
+    _sign_in(page, system)
+    page.wait_for_load_state("networkidle")
+    # Once from the sign-in service for trying Penstroke, and once from Penstroke.
+    logos = {url: status for url, status in fetched.items() if "/static/logo" in url}
+    assert [url.endswith(f"/{file}") for url in logos] == [True, True], logos
+    assert set(logos.values()) == {200}
+    logo = page.get_by_role("link", name="Penstroke", exact=True)
+    assert file in logo.evaluate("link => getComputedStyle(link).backgroundImage")
+    box = logo.bounding_box()
+    assert box is not None
+    assert box["width"] * 1135 / 1183 >= 110, "below 110 points the name cannot be read"
 
 
 def test_dark_from_the_first_moment(system: WholeSystem, page: Page) -> None:

@@ -37,6 +37,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 
 ### Changed
 
+- Penstroke has a logo and its own colors, in the interface, the README and the browser tab. `brand/` holds them in every form, and how to use them.
 - Our images no longer hold system packages that nothing uses: 22 entries for serious known problems instead of 70, and none is critical.
 - No part that we build can write into its own image, keep a right of an administrator, or gain one.
 

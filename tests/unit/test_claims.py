@@ -37,7 +37,8 @@ def _headings(text: str) -> set[str]:
 def broken_links(page: Path, text: str) -> list[str]:
     """Return the links of a page to files or headings that do not exist."""
     broken = []
-    for link in LINK.findall(text):
+    # What stands in a block of code is an example to copy, and not a link of this page.
+    for link in LINK.findall(re.sub(r"(?ms)^```.*?^```$", "", text)):
         if re.match(r"[a-z]+:", link):
             continue
         name, _, anchor = link.partition("#")
