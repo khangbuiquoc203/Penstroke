@@ -15,6 +15,10 @@ dependencies = [
     "tzdata==2026.6", # small images and Windows have no list of time zones
 ]
 
+[project.urls]
+Repository = "https://github.com/khangbuiquoc203/Penstroke"
+Changelog = "https://github.com/khangbuiquoc203/Penstroke/blob/main/CHANGELOG.md"
+
 [project.scripts]
 penstroke = "penstroke.ops.main:main"
 

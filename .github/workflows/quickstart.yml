@@ -1,0 +1,35 @@
+name: quick start
+
+# Runs the commands of the README on a clean machine, and asks a question in a browser.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "47 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  first-answer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.12.19
+      - run: uv sync --locked
+      - name: Follow the README, within 10 minutes
+        run: |
+          started=$(date +%s)
+          uv run --no-sync python -m scripts.readme_steps > steps.sh
+          timeout 600 bash -eux steps.sh
+          uv run --no-sync python -m scripts.first_answer chrome
+          echo "From the first command to an answer: $(($(date +%s) - started)) seconds" | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: uv run --no-sync python -m scripts.first_answer msedge
+      - if: failure()
+        run: docker compose logs --tail 50

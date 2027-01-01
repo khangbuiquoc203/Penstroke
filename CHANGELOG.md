@@ -26,6 +26,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 - Attacks that anyone can run, from another company, by a colleague, by the model, and through hidden instructions in a page. `SECURITY.md` lists what remains possible.
 - Proof that nothing is lost when parts die: every part and the database are killed 300 times under load. A second proof shows that a company with 300 waiting questions does not hold up another one.
 - A question that failed is tried again after a short pause, so that restarting a part, for example for an update, does not make waiting questions fail.
+- A README with a quick start that CI follows on a clean machine, a guide to check every claim, and our answers to the OpenSSF criteria.
 - `retention run` deletes old data and must run every day. `person forget` and `company remove` delete on request, with an account that can do nothing else.
 - Logs name the first cause of an error, also when several tasks failed together.
 

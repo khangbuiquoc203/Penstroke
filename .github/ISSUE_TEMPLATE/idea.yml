@@ -1,0 +1,17 @@
+name: Idea
+description: Something that Penstroke should do or do differently
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Who has which problem today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: If it touches a guarantee in section 13 of the design, please say which one.
+    validations:
+      required: true
