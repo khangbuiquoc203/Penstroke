@@ -17,7 +17,8 @@ ACCEPTED_UNTIL_FIXED = ["GHSA-rr9w-vmjp-9cg9"]
 
 CHECKS: dict[str, list[str]] = {
     "format": ["ruff", "format", "--check", "."],
-    "lint": ["ruff", "check", "."],
+    # Its cache does not notice that an imported file is new, and then hides a wrong order.
+    "lint": ["ruff", "check", "--no-cache", "."],
     "types": ["mypy"],
     "tests": [
         *(PYTHON, "-m", "pytest", "-n", "4", "-m", "not control and not real_model"),
