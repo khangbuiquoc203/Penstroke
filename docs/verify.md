@@ -23,6 +23,9 @@ Without the search model, one test is skipped. `uv run python -m penstroke.embed
 | [Is anything lost when parts die?](../proofs/kill/README.md) | `uv run python -m proofs.kill` | 4 minutes | 4 GB of free memory |
 | [Can one company block another?](../proofs/fairness/README.md) | `uv run python -m proofs.fairness` | a minute | |
 | [Does a question ever mix two handbook versions?](../proofs/versions/README.md) | `uv run python -m proofs.versions` | a minute | |
+| [Does it work as it is shipped?](../tests/installation/test_scenarios.py) | `uv run pytest tests/installation` | a minute, and building the images | The ports 8080 and 8081 |
+| [Do our images have known problems?](decisions/0023-images.md) | `docker compose --env-file .env.example build`, then `uv run python -m scripts.scan_images` | 2 minutes | |
+| [Does it work in Firefox and Safari's engine?](accessibility.md) | `uv run playwright install firefox webkit`, then `uv run pytest -n 3 tests/browser --browser-name firefox` or `webkit` | 2 minutes each | |
 | [Does search find the right page?](../proofs/search/README.md) | `uv run python -m proofs.search` | several minutes | 250 MB of models |
 | [How much time does Penstroke add?](../proofs/answers/README.md) | `uv run python -m proofs.answers.speed` | minutes the first time | |
 | [Are the answers right?](../proofs/answers/README.md) | `uv run python -m proofs.answers qwen2.5:7b-instruct` | depends on your graphics card | Ollama. A reader must then judge the answers |
@@ -30,6 +33,8 @@ Without the search model, one test is skipped. `uv run python -m penstroke.embed
 | [Can a handbook page mislead the model?](../proofs/attack/README.md) | `uv run python -m proofs.attack.real_model qwen2.5:7b-instruct` | 2 minutes | Ollama |
 
 The times are from one desktop computer with 12 threads. The last three use a model, so your numbers will differ a little from ours.
+
+**All of them at once**, on a clean commit, as we do before a release: `uv run python -m scripts.prove_release VERSION`. It needs everything above and takes about half an hour.
 
 ## Read the result
 

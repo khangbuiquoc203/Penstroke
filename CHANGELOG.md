@@ -31,8 +31,18 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 - Logs name the first cause of an error, also when several tasks failed together.
 - A new look, built on Basecoat: conversations beside the page, examples to start from, a card that is read in seconds, light and dark, and the same on a phone. A lost connection is shown, and typed text survives the end of a session.
 
+- The tests of the interface also run in Firefox and in Safari's engine, and the main scenarios run against the built images.
+- A weekly scan of every image, and `prove_release`, which runs every free proof on one commit and saves the results.
+- An accessibility page, and steps and forms for the reviews and trials before 0.1.0.
+
+### Changed
+
+- Our images no longer hold system packages that nothing uses: 22 entries for serious known problems instead of 70, and none is critical.
+- No part that we build can write into its own image, keep a right of an administrator, or gain one.
+
 ### Fixed
 
+- A weekday beside a date, as in "Monday 9 August", no longer leads a small model to the wrong day. Code now looks the date up. Before, such a request often ended in a question back instead of a card.
 - A file that does not exist under `/static` is now "not found" instead of an internal error.
 
 ### Known limits
@@ -40,4 +50,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 - No open model that we tried reaches our goal for right answers. With the usual one, expect about 1 in 4 answers to be wrong, incomplete or without the right page.
 - A vague wish such as "some vacation in summer" can be answered from the handbook instead of leading to a question back. Two periods in one message can become one long one on the card, so read it before you confirm.
 - Whoever can edit a handbook page can hide instructions in it that change answers. With a small open model, 3 of 20 such answers did what the attacker wanted. None led to a decision or a recorded action.
+- Late in a year, a date without a year, such as "5 April", can be read as the year that ends. The card shows the year.
+- Safari cannot sign in to the trial installation, because it keeps our cookies only over HTTPS.
+- The database image waits for its publisher to build in three fixes: see `SECURITY.md`.
 - Words for days, such as "tomorrow", are understood in English only. In other languages, write the date.
