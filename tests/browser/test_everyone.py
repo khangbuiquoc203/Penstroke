@@ -128,6 +128,18 @@ def test_a_keyboard_is_enough(system: WholeSystem, screens: dict[str, str], page
     expect(page.locator(".card")).to_contain_text("Recorded")
 
 
+def test_the_way_past_the_menu_is_outlined_whenever_it_shows(
+    system: WholeSystem, page: Page
+) -> None:
+    # After a click, browsers draw no outline of their own around what gets the focus next.
+    _sign_in(page, system)
+    page.get_by_role("heading", name="Ask about your handbook").click()
+    skip = page.get_by_role("link", name="Skip to content")
+    skip.evaluate("link => link.focus()")
+    expect(skip).to_be_in_viewport()
+    assert skip.evaluate("link => getComputedStyle(link).outlineStyle") != "none"
+
+
 def test_words_for_screen_readers_are_not_drawn(
     system: WholeSystem, screens: dict[str, str], page: Page
 ) -> None:

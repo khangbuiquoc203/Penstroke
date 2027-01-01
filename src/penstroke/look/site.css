@@ -41,7 +41,12 @@ body { min-height: 100dvh; margin: 0; line-height: 1.6; }
   background: var(--foreground);
   color: var(--background);
 }
-.skip:focus { left: 0.5rem; }
+/* It shows on :focus, so its outline must too. Browsers draw theirs only after some keys. */
+.skip:focus {
+  left: 0.5rem;
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
 
 /* Only for screen readers. */
 main .spoken {
