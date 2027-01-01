@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
-from scripts.prove_release import Result, changed_product, problems, refuse_open_changes
 
+from scripts.prove_release import Result, changed_product, problems, refuse_open_changes
 from scripts.scan_images import blocking, read
 
 pytestmark = pytest.mark.control
