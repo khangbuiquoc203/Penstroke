@@ -25,6 +25,8 @@ The pages use work by others, which is part of this repository.
   Copyright (c) 2025 Ronan Berder. MIT licence, below.
   The file also holds parts of Tailwind CSS 4.3.5, https://tailwindcss.com
   Copyright (c) Tailwind Labs, Inc. MIT licence, below.
+- Manrope, https://github.com/googlefonts/manrope, in the logo with the name, in brand/ and in
+  src/penstroke/look/. Its letters are outlines based on this font. SIL Open Font License 1.1.
 - Lucide 1.98.0, https://lucide.dev, in src/penstroke/front_door/templates/icons.html
   Copyright (c) 2026 Lucide Icons and Contributors. ISC licence, below.
 - axe-core 4.14.1, https://github.com/dequelabs/axe-core, in tests/browser/axe.min.js

@@ -1,9 +1,20 @@
-/* What the kit does not know: our frame, conversation and card. Colors come from the kit. */
+/* What the kit does not know: our colors, frame, conversation and card. */
 
+/* Navy #10233a, blue #1f5bff, and blue on dark #6e96ff: see brand/README.md. */
 :root {
   color-scheme: light;
-  --input: oklch(0.6 0 0); /* edges of fields and buttons, darker than the kit's: 3 to 1 */
-  --muted-foreground: oklch(0.47 0 0);
+  --logo: url("logo.svg");
+  --foreground: #10233a;
+  --card-foreground: #10233a;
+  --popover-foreground: #10233a;
+  --secondary-foreground: #10233a;
+  --accent-foreground: #10233a;
+  --primary: #1f5bff;
+  --primary-foreground: #fff;
+  --link: #1f5bff;
+  --ring: #1f5bff;
+  --input: oklch(0.6 0.02 252); /* edges of fields and buttons, darker than the kit's: 3 to 1 */
+  --muted-foreground: oklch(0.47 0.03 252);
   --good: oklch(0.46 0.12 155);
   --careful: oklch(0.47 0.11 65);
   --careful-back: oklch(0.975 0.03 85);
@@ -14,8 +25,26 @@
 
 :root.dark {
   color-scheme: dark;
-  --input: oklch(0.56 0 0);
-  --muted-foreground: oklch(0.76 0 0);
+  --logo: url("logo-dark.svg");
+  --background: #10233a;
+  --sidebar: oklch(0.225 0.045 252);
+  --card: oklch(0.29 0.05 252);
+  --popover: oklch(0.29 0.05 252);
+  --secondary: oklch(0.34 0.05 252);
+  --muted: oklch(0.34 0.05 252);
+  --accent: oklch(0.38 0.05 252);
+  --foreground: oklch(0.985 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 14%);
+  --primary: #6e96ff;
+  --primary-foreground: #10233a;
+  --link: #6e96ff;
+  --ring: #6e96ff;
+  --input: oklch(0.63 0.03 252);
+  --muted-foreground: oklch(0.8 0.02 252);
   --good: oklch(0.8 0.14 155);
   --careful: oklch(0.86 0.12 85);
   --careful-back: oklch(0.27 0.04 80);
@@ -94,7 +123,15 @@ main .spoken {
 .side::backdrop { background: oklch(0 0 0 / 45%); }
 .side .top { display: grid; gap: 0.125rem; padding: 0 0.5rem; }
 .side .top .company { overflow-wrap: anywhere; }
-.brand { width: fit-content; font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.01em; }
+/* The name is still there for screen readers. The picture has its clear space inside. */
+.brand {
+  width: 8.5rem;
+  aspect-ratio: 1183 / 210;
+  overflow: hidden;
+  background: var(--logo) left center / contain no-repeat;
+  text-indent: 100%;
+  white-space: nowrap;
+}
 
 .conversations { flex: 1; min-height: 6rem; overflow-y: auto; margin: 0 -0.25rem; padding: 0.25rem; }
 .conversations h2 {
@@ -147,6 +184,7 @@ main > * { width: 100%; max-width: var(--column); margin-inline: auto; padding-i
 .alone main { max-width: 32rem; margin: 0 auto; padding: 12dvh 1rem 2rem; gap: 1rem; }
 .alone main > * { padding-inline: 0; }
 .alone main > .warning { padding-inline: 0.875rem; }
+.alone .brand { justify-self: start; align-self: start; padding: 0; }
 .alone h1 { font-size: 1.375rem; font-weight: 650; line-height: 1.3; }
 .people { display: grid; gap: 0.5rem; }
 .people a { width: 100%; justify-content: flex-start; }
@@ -176,6 +214,7 @@ main > * { width: 100%; max-width: var(--column); margin-inline: auto; padding-i
 .problem { color: var(--problem); font-weight: 500; }
 .problem:empty { display: none; }
 .problem a, .lost a { text-decoration: underline; }
+.lost a { color: var(--link); }
 .ask .problem { padding-top: 0.5rem; }
 
 /* Conversation */
@@ -234,7 +273,7 @@ article:last-of-type { min-height: calc(100dvh - 13rem); flex: 1; }
   overflow-wrap: anywhere;
 }
 .source:hover { background: var(--accent); }
-.source b { font-weight: 600; }
+.source b { color: var(--link); font-weight: 600; }
 
 .balance { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.5rem; }
 .balance li { padding: 0.625rem 0.875rem; border: 1px solid var(--border); border-radius: var(--radius-lg); }
@@ -293,5 +332,6 @@ blockquote .source:hover { background: none; text-decoration: underline; }
 @media (forced-colors: active) {
   :focus-visible { outline: 3px solid Highlight; }
   .question, .citation { border: 1px solid; }
+  .brand { forced-color-adjust: none; background-color: var(--background); }
   .past[aria-current] { outline: 1px solid; }
 }

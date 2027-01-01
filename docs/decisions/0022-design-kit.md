@@ -37,6 +37,7 @@ Basecoat's ready-made file, unchanged, in [`src/penstroke/look/`](../../src/pens
 - **Only these files are compressed, never pages.** Pages hold the request token together with text that others can influence, which is what the BREACH attack needs.
 - **Browsers keep the files, but ask each time whether they changed.** Pages are still never kept.
 - **"Confirm" looks no stronger than "Reject"**, although most kits suggest it. A person who clicks the obvious button without reading is a risk that [the design](../architecture.md#16-open-risks) names.
+- **Our colors replace the kit's greys, in a file of our own.** Navy and blue come from [the brand](../../brand/README.md), and a test compares them. The letters stay those of the device: the brand's font would be one more download on a first visit.
 - **The files are in a folder of their own**, because the test sign-in shows them too and must not contain the front door's code.
 
 ## Best argument against

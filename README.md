@@ -1,4 +1,9 @@
-# Penstroke
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo/svg/penstroke-wordmark-on-dark.svg">
+    <img src="brand/logo/svg/penstroke-wordmark-color.svg" alt="Penstroke" width="360">
+  </picture>
+</h1>
 
 **Ask the company handbook, get an answer with its source. Ask for leave, and nothing is recorded until you confirm exactly what will be.**
 
@@ -9,7 +14,7 @@
 
 Penstroke is a self-hosted assistant for employees, and one installation can serve many companies. It is built on one rule: **the model can read and propose, but it can never decide or act.** That holds even if someone takes full control of the model, and there is [a test for it](proofs/attack/README.md).
 
-![A session of 35 seconds: a question about vacation, its answer with the page it came from, a request for three days off, a card with the days and the balance, and the click that confirms it](docs/images/demo.gif)
+![A session of 34 seconds: a question about vacation, its answer with the page it came from, a request for three days off, a card with the days and the balance, and the click that confirms it](docs/images/demo.gif)
 
 One real session, uncut and at its real speed: a free 7B model on one graphics card answers, and reads the request.
 
