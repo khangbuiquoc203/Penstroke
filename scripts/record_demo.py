@@ -60,6 +60,8 @@ class Film:
         lines = ["ffconcat version 1.0"]
         for number, (now, then) in enumerate(zip(self._moments, following, strict=True)):
             lines += [f"file {number:05}.png", f"duration {max(then - now, 0.001):.4f}"]
+        # Without its name once more, ffmpeg shows the last picture for an instant only.
+        lines.append(f"file {len(self._moments) - 1:05}.png")
         pictures = self._folder / "pictures.txt"
         pictures.write_text("\n".join(lines) + "\n", encoding="utf-8")
         return pictures, following[-1] - self._moments[0]
@@ -127,7 +129,8 @@ def main(folder: Path) -> None:
             sys.exit(f"The session took {seconds:.0f} seconds, more than {LONGEST:.0f}")
         source = ["-f", "concat", "-i", str(listed)]
         _ffmpeg(*source, "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "18",
-                "-movflags", "+faststart", str(folder / "demo.mp4"))  # fmt: skip
+                "-movflags", "+faststart", "-t", f"{seconds:.2f}",
+                str(folder / "demo.mp4"))  # fmt: skip
         small = "fps=10,scale=960:-1:flags=lanczos,split[a][b]"
         palette = "[a]palettegen=max_colors=128:stats_mode=diff[p]"
         drawn = "[b][p]paletteuse=dither=none:diff_mode=rectangle"

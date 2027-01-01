@@ -54,13 +54,16 @@ _PAGE = """<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
   <title>Test sign-in</title>
-  <link rel="icon" href="/static/icon.svg">
+  <link rel="icon" href="/static/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
   <script src="/static/theme.js"></script>
   <link rel="stylesheet" href="/static/kit.css">
   <link rel="stylesheet" href="/static/site.css">
 </head>
 <body class="alone">
   <main>
+    <p class="brand">Penstroke</p>
     <h1>Test sign-in</h1>
     <p class="warning"><span><strong>For trying Penstroke only.</strong>
       There is no password, and these people are invented.</span></p>
