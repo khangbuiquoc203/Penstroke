@@ -1,0 +1,203 @@
+{
+  "name": "protocol",
+  "passed": true,
+  "conditions": {
+    "kind": "a model of the protocol, not the product",
+    "proposals": 1,
+    "copies_of_each_worker": 2,
+    "crashes": 3,
+    "attempts_per_job": 4,
+    "retries_by_an_operator": 1
+  },
+  "sample_size": 28730,
+  "results": {
+    "violations": "no violation",
+    "removals": [
+      {
+        "removed": [
+          "UNIQUE_ACTION"
+        ],
+        "result": "no violation",
+        "as_expected": true,
+        "states_visited": 28730,
+        "steps": []
+      },
+      {
+        "removed": [
+          "ACTION_LEASE"
+        ],
+        "result": "no violation",
+        "as_expected": true,
+        "states_visited": 11662,
+        "steps": []
+      },
+      {
+        "removed": [
+          "ACT_AND_FINISH_TOGETHER"
+        ],
+        "result": "no violation",
+        "as_expected": true,
+        "states_visited": 93806,
+        "steps": []
+      },
+      {
+        "removed": [
+          "ACTION_LEASE",
+          "ACT_AND_FINISH_TOGETHER"
+        ],
+        "result": "no violation",
+        "as_expected": true,
+        "states_visited": 34646,
+        "steps": []
+      },
+      {
+        "removed": [
+          "UNIQUE_RESULT"
+        ],
+        "result": "no violation",
+        "as_expected": true,
+        "states_visited": 28730,
+        "steps": []
+      },
+      {
+        "removed": [
+          "RESULT_LEASE"
+        ],
+        "result": "no violation",
+        "as_expected": true,
+        "states_visited": 22006,
+        "steps": []
+      },
+      {
+        "removed": [
+          "ACTION_LEASE",
+          "UNIQUE_ACTION"
+        ],
+        "result": "two outcomes for one proposal",
+        "as_expected": true,
+        "states_visited": 703,
+        "steps": [
+          "agent 0 takes the turn",
+          "agent 0 proposes draft 1",
+          "agent 0 stores its result",
+          "the person approves",
+          "actor 0 takes the job",
+          "actor 1 takes the job",
+          "actor 0 acts",
+          "actor 1 acts"
+        ]
+      },
+      {
+        "removed": [
+          "ACT_AND_FINISH_TOGETHER",
+          "UNIQUE_ACTION"
+        ],
+        "result": "two outcomes for one proposal",
+        "as_expected": true,
+        "states_visited": 809,
+        "steps": [
+          "agent 0 takes the turn",
+          "agent 0 proposes draft 1",
+          "agent 0 stores its result",
+          "the person approves",
+          "actor 0 takes the job",
+          "actor 0 acts",
+          "actor 1 takes the job",
+          "actor 1 acts"
+        ]
+      },
+      {
+        "removed": [
+          "RESULT_LEASE",
+          "UNIQUE_RESULT"
+        ],
+        "result": "two results for one turn",
+        "as_expected": true,
+        "states_visited": 268,
+        "steps": [
+          "agent 0 takes the turn",
+          "agent 0 proposes draft 1",
+          "agent 1 takes the turn",
+          "agent 0 stores its result",
+          "agent 1 gets the stored proposal",
+          "agent 1 stores its result"
+        ]
+      },
+      {
+        "removed": [
+          "DECISION_CHECK"
+        ],
+        "result": "an action without approval",
+        "as_expected": true,
+        "states_visited": 412,
+        "steps": [
+          "agent 0 takes the turn",
+          "agent 0 proposes draft 1",
+          "agent 0 stores its result",
+          "the person rejects",
+          "a job appears by mistake",
+          "actor 0 takes the job",
+          "actor 0 acts"
+        ]
+      },
+      {
+        "removed": [
+          "DECIDE_AND_QUEUE_TOGETHER"
+        ],
+        "result": "approved, but never done",
+        "as_expected": true,
+        "states_visited": 135,
+        "steps": [
+          "agent 0 takes the turn",
+          "agent 0 proposes draft 1",
+          "agent 0 stores its result",
+          "the person approves",
+          "front door crashes"
+        ]
+      },
+      {
+        "removed": [
+          "FIXED_PROPOSAL"
+        ],
+        "result": "approved, but never done",
+        "as_expected": true,
+        "states_visited": 562,
+        "steps": [
+          "agent 0 takes the turn",
+          "agent 0 proposes draft 1",
+          "agent 0 stores its result",
+          "the person approves",
+          "someone edits the proposal",
+          "actor 0 takes the job",
+          "actor 0 refuses"
+        ]
+      },
+      {
+        "removed": [
+          "JOB_NEEDS_DECISION"
+        ],
+        "result": "approved, but never done",
+        "as_expected": true,
+        "states_visited": 4302,
+        "steps": [
+          "agent 0 takes the turn",
+          "agent 0 proposes draft 1",
+          "agent 0 stores its result",
+          "a job appears by mistake",
+          "actor 0 takes the job",
+          "actor 0 refuses",
+          "the person approves",
+          "actor 0 takes the job",
+          "actor 0 finds it recorded"
+        ]
+      }
+    ]
+  },
+  "made_with": {
+    "commit": "none yet",
+    "uncommitted_changes": true,
+    "date": "2026-12-31",
+    "machine": "Windows AMD64, 12 threads",
+    "python": "3.14.7"
+  }
+}

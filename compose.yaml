@@ -1,0 +1,178 @@
+# One installation on one machine. Each part is added here when it is built.
+name: penstroke
+
+services:
+  database:
+    image: pgvector/pgvector:1.0.0-pg18@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env first}
+      # One account per part. deploy/postgres/init-accounts.sh creates them on the first start.
+      PENSTROKE_FRONT_DOOR_PASSWORD: ${PENSTROKE_FRONT_DOOR_PASSWORD:?}
+      PENSTROKE_AGENT_WORKER_PASSWORD: ${PENSTROKE_AGENT_WORKER_PASSWORD:?}
+      PENSTROKE_TOOLS_SERVER_PASSWORD: ${PENSTROKE_TOOLS_SERVER_PASSWORD:?}
+      PENSTROKE_ACTION_SERVICE_PASSWORD: ${PENSTROKE_ACTION_SERVICE_PASSWORD:?}
+      PENSTROKE_INGESTION_PASSWORD: ${PENSTROKE_INGESTION_PASSWORD:?}
+      PENSTROKE_OPERATOR_PASSWORD: ${PENSTROKE_OPERATOR_PASSWORD:?}
+      PENSTROKE_MIGRATION_PASSWORD: ${PENSTROKE_MIGRATION_PASSWORD:?}
+      PENSTROKE_CLEANUP_PASSWORD: ${PENSTROKE_CLEANUP_PASSWORD:?}
+    # No port is published: only the other parts can reach it.
+    volumes:
+      - database:/var/lib/postgresql
+      - ./deploy/postgres/init-accounts.sh:/docker-entrypoint-initdb.d/init-accounts.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "--host", "127.0.0.1", "--username", "postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    restart: unless-stopped
+
+  # Makes the key for turn credentials, on the first start only.
+  keys:
+    image: penstroke-ops
+    build: &ops
+      context: .
+      target: ops
+    command: [penstroke, keys, create, /keys/private, /keys/public]
+    volumes:
+      - turn-private-key:/keys/private
+      - turn-public-keys:/keys/public
+    network_mode: none
+
+  migrate:
+    image: penstroke-ops
+    build: *ops
+    command: [penstroke, migrate]
+    environment:
+      PENSTROKE_MIGRATION_DATABASE_URL: postgresql://penstroke_migration:${PENSTROKE_MIGRATION_PASSWORD:?}@database/postgres
+    depends_on:
+      database:
+        condition: service_healthy
+
+  tools-server:
+    image: penstroke-tools-server
+    build:
+      context: .
+      target: tools-server
+    environment:
+      PENSTROKE_TOOLS_SERVER_DATABASE_URL: postgresql://penstroke_tools_server:${PENSTROKE_TOOLS_SERVER_PASSWORD:?}@database/postgres
+      PENSTROKE_TURN_PUBLIC_KEYS: /keys/public
+      PENSTROKE_FRONT_DOOR_ADDRESS: http://localhost:8080
+      PENSTROKE_TOOLS_SERVER_ADDRESS: http://tools-server:8000/mcp
+    volumes:
+      - turn-public-keys:/keys/public:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    depends_on:
+      keys:
+        condition: service_completed_successfully
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # Open http://clef.localhost:8080 after `penstroke samples load`. With --all, civicactions and
+  # posthog work too.
+  front-door:
+    image: penstroke-front-door
+    build:
+      context: .
+      target: front-door
+    environment:
+      PENSTROKE_FRONT_DOOR_DATABASE_URL: postgresql://penstroke_front_door:${PENSTROKE_FRONT_DOOR_PASSWORD:?}@database/postgres
+      PENSTROKE_FRONT_DOOR_ADDRESS: &front-door http://localhost:8080
+      PENSTROKE_FRONT_DOOR_COMPANIES: &companies '["clef", "civicactions", "posthog"]'
+      PENSTROKE_TURN_PRIVATE_KEY: /keys/private
+      PENSTROKE_TOOLS_SERVER_ADDRESS: http://tools-server:8000/mcp
+      PENSTROKE_SIGN_IN_ADDRESS: &sign-in http://localhost:8081
+      PENSTROKE_SIGN_IN_INTERNAL_ADDRESS: http://test-sign-in:8081
+    ports:
+      - "127.0.0.1:8080:8080" # this machine only: a real installation needs HTTPS in front
+    volumes:
+      - turn-private-key:/keys/private:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    depends_on:
+      keys:
+        condition: service_completed_successfully
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  agent-worker:
+    image: penstroke-agent-worker
+    build:
+      context: .
+      target: agent-worker
+    init: true # passes on the signal to stop
+    environment:
+      PENSTROKE_AGENT_WORKER_DATABASE_URL: postgresql://penstroke_agent_worker:${PENSTROKE_AGENT_WORKER_PASSWORD:?}@database/postgres
+      PENSTROKE_TURN_PUBLIC_KEYS: /keys/public
+      PENSTROKE_FRONT_DOOR_ADDRESS: *front-door
+      PENSTROKE_TOOLS_SERVER_ADDRESS: http://tools-server:8000/mcp
+      PENSTROKE_MODEL_PROVIDER: ${MODEL_PROVIDER:-anthropic}
+      PENSTROKE_OLLAMA_ADDRESS: ${OLLAMA_ADDRESS:-http://host.docker.internal:11434}
+      PENSTROKE_ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      PENSTROKE_SMALL_MODEL: ${SMALL_MODEL:-}
+      PENSTROKE_STRONG_MODEL: ${STRONG_MODEL:-}
+    extra_hosts:
+      - host.docker.internal:host-gateway # this machine, where Ollama may run
+    volumes:
+      - turn-public-keys:/keys/public:ro
+    depends_on:
+      tools-server:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # The only part that records leave. It reaches the database and nothing else.
+  action-service:
+    image: penstroke-action-service
+    build:
+      context: .
+      target: action-service
+    init: true # passes on the signal to stop
+    environment:
+      PENSTROKE_ACTION_SERVICE_DATABASE_URL: postgresql://penstroke_action_service:${PENSTROKE_ACTION_SERVICE_PASSWORD:?}@database/postgres
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # Lets anyone be any sample person, without a password. It refuses to start for a real address.
+  test-sign-in:
+    image: penstroke-test-sign-in
+    build:
+      context: .
+      target: test-sign-in
+    environment:
+      PENSTROKE_FRONT_DOOR_ADDRESS: *front-door
+      PENSTROKE_FRONT_DOOR_COMPANIES: *companies
+      PENSTROKE_TEST_SIGN_IN_ADDRESS: *sign-in
+      PENSTROKE_TEST_SIGN_IN_PEOPLE: samples/employees
+    ports:
+      - "127.0.0.1:8081:8081"
+    restart: unless-stopped
+
+  # The operator command: docker compose run --rm ops penstroke check walls
+  ops:
+    image: penstroke-ops
+    build: *ops
+    profiles: [ops]
+    environment:
+      PENSTROKE_MIGRATION_DATABASE_URL: postgresql://penstroke_migration:${PENSTROKE_MIGRATION_PASSWORD:?}@database/postgres
+      PENSTROKE_OPERATOR_DATABASE_URL: postgresql://penstroke_operator:${PENSTROKE_OPERATOR_PASSWORD:?}@database/postgres
+      PENSTROKE_INGESTION_DATABASE_URL: postgresql://penstroke_ingestion:${PENSTROKE_INGESTION_PASSWORD:?}@database/postgres
+      PENSTROKE_CLEANUP_DATABASE_URL: postgresql://penstroke_cleanup:${PENSTROKE_CLEANUP_PASSWORD:?}@database/postgres
+      PENSTROKE_FRONT_DOOR_COMPANIES: *companies
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  database:
+  turn-private-key:
+  turn-public-keys:

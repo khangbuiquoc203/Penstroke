@@ -1,0 +1,5 @@
+person_no,sign_in_id,display_name,active_from,active_until,days:annual:2026,days:annual:2027
+1,jon@posthog.example,Jon Achebe,2026-01-01,,25,25
+2,kira@posthog.example,Kira Voss,2026-01-01,,25,25
+3,liam@posthog.example,Liam Sato,2026-01-01,,25,25
+4,maya@posthog.example,Maya Dunn,2026-01-01,,25,25

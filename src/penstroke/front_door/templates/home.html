@@ -1,0 +1,18 @@
+{% extends "signed_in.html" %}
+{% block content %}
+  <h1>Ask about your handbook</h1>
+  {% with conversation_id = "" %}{% include "ask.html" %}{% endwith %}
+  <h2>Your conversations</h2>
+  {% if conversations %}
+    <ul class="conversations">
+      {% for conversation in conversations %}
+        <li>
+          <a href="/conversations/{{ conversation.conversation_id }}">{{ conversation.title }}</a>
+          <time datetime="{{ conversation.asked_at.isoformat() }}">{{ conversation.asked_at.strftime("%Y-%m-%d %H:%M") }}</time>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>You have not asked anything yet.</p>
+  {% endif %}
+{% endblock %}

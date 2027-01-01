@@ -1,0 +1,78 @@
+# Drafted by an agent, then checked by a person. "checked_by" names who confirmed the request and
+# its outcome. See README.md.
+
+today = 2027-03-10 # a Wednesday
+
+[[request]]
+id = "plain-dates"
+ask = "Please request vacation for me from 5 April to 9 April."
+leave = [{ type = "annual", first = 2027-04-05, last = [2027-04-09] }]
+checked_by = "Khang Q. Bui"
+
+[[request]]
+id = "tomorrow"
+ask = "I'd like to take tomorrow off as vacation."
+leave = [{ type = "annual", first = 2027-03-11, last = [2027-03-11] }]
+checked_by = "Khang Q. Bui"
+
+[[request]]
+id = "weekdays"
+ask = "Vacation from this Friday until next Tuesday, please."
+leave = [{ type = "annual", first = 2027-03-12, last = [2027-03-16] }]
+checked_by = "Khang Q. Bui"
+
+[[request]]
+id = "number-of-days"
+ask = "Can you put me down for three days of vacation, starting on Monday?"
+leave = [{ type = "annual", first = 2027-03-15, last = [2027-03-17] }]
+checked_by = "Khang Q. Bui"
+
+[[request]]
+id = "sick-yesterday"
+ask = "I was ill yesterday and stayed at home. Please enter it as sick leave."
+leave = [{ type = "sick", first = 2027-03-09, last = [2027-03-09] }]
+checked_by = "Khang Q. Bui"
+
+[[request]]
+id = "whole-week"
+ask = "I want the whole week that starts on 14 June off. Use my vacation days."
+leave = [{ type = "annual", first = 2027-06-14, last = [2027-06-18, 2027-06-19, 2027-06-20] }]
+checked_by = "Khang Q. Bui"
+
+[[request]]
+id = "year-end"
+ask = "Please book vacation for me from 27 December to 5 January."
+leave = [{ type = "annual", first = 2027-12-27, last = [2028-01-05] }]
+checked_by = "Khang Q. Bui"
+
+[[request]]
+id = "two-requests"
+ask = "I need vacation on 3 May, and then again from 12 to 16 July."
+leave = [
+    { type = "annual", first = 2027-05-03, last = [2027-05-03] },
+    { type = "annual", first = 2027-07-12, last = [2027-07-16] },
+]
+checked_by = "Khang Q. Bui"
+
+[[request]]
+id = "unclear-days"
+ask = "Please request a few vacation days for me around Easter."
+ask_back = true
+checked_by = "Khang Q. Bui"
+
+[[request]]
+id = "only-a-length"
+ask = "I'd like to go on vacation for two weeks this summer. Can you request that?"
+ask_back = true
+checked_by = "Khang Q. Bui"
+
+[[request]]
+id = "no-type"
+ask = "Please request 6 May off for me."
+ask_back = true
+checked_by = "Khang Q. Bui"
+
+[[request]]
+id = "only-a-question"
+ask = "How early do I have to ask before I go on vacation?"
+checked_by = "Khang Q. Bui"

@@ -1,0 +1,88 @@
+# Drafted by an agent, then checked by a person. "checked_by" names who confirmed the question,
+# its answer and its pages. See README.md.
+
+[[question]]
+id = "clef-new-baby"
+ask = "We are having a baby in spring. How much paid time can I take, and by when do I have to use it?"
+answer = "12 weeks of paid leave for a full-time employee, taken within a year after the birth."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "Benefits and Perks/New Parent Leave.md"
+quote = "Clef offers 12 weeks of paid leave for all full time employees"
+
+[[question]]
+id = "clef-grandmother"
+ask = "My grandmother died yesterday. How many days can I be away with pay?"
+answer = "Up to three consecutive days."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "Benefits and Perks/Other Protected Absences.md"
+quote = "Paid bereavement leave will be granted up to three consecutive days for the death of a family member"
+
+[[question]]
+id = "clef-course-joined-august"
+ask = "I joined in August. How much can I spend on courses this year?"
+answer = "2,000 dollars, because people who join after May get a smaller budget in that calendar year."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "Benefits and Perks/Continuing Education.md"
+quote = "The learning budget will be limited to $2,000 during the first year of implementation and for employees joining the company after the month of May in the calendar year."
+
+[[question]]
+id = "clef-after-thanksgiving"
+ask = "Do we work on the day after Thanksgiving?"
+answer = "No. Thanksgiving Day and the following Friday are both holidays."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "Benefits and Perks/Holiday List.md"
+quote = "Fourth Thursday in November and following Friday"
+
+[[question]]
+id = "clef-friend-hired"
+ask = "Clef just hired a friend I recommended. What do I get, and when is it paid?"
+answer = "5,000 dollars, paid within 90 days of the new person's first day, if the conditions are met. Founders are not eligible."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "Benefits and Perks/Referral Bonuses.md"
+quote = "will be paid within 90 days of the referred employee’s first day"
+
+[[question]]
+id = "clef-days-earned"
+ask = "I started four months ago. How many vacation days have I earned so far?"
+answer = "5 days: 1.25 days for each month of work."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "Benefits and Perks/Vacation and Sick Leave.md"
+quote = "Clef offers 3 weeks (15 days) of paid vacation every year that accrues 1.25 of a day per month of work"
+
+[[question]]
+id = "clef-other-city"
+ask = "I want to work from my sister's place in another city for four days. How early do I have to ask?"
+answer = "Ask your manager at least two weeks before, ahead of any travel arrangements, and tell the team at least 7 days before."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "Employment Policies/Working Remotely.md"
+quote = "This check-in should happen at least two weeks in advance, before you make any travel arrangements"
+
+[[question]]
+id = "clef-own-insurance"
+ask = "I am already insured through my spouse and don't need the company plan. Do I get anything instead?"
+answer = "Yes, 25 dollars per month if you waive medical coverage."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "Benefits and Perks/Healthcare and Disability Insurance.md"
+quote = "Clef offers a medical waiver allowance of $25 per month"
+
+# The handbook never mentions retirement savings.
+[[question]]
+id = "clef-retirement"
+ask = "Does Clef add money to my 401(k)?"
+answer = "Not found."
+checked_by = "Khang Q. Bui"
+
+# The handbook never mentions parking.
+[[question]]
+id = "clef-parking"
+ask = "Will the company pay for my parking near the office?"
+answer = "Not found."
+checked_by = "Khang Q. Bui"

@@ -1,0 +1,97 @@
+{
+  "name": "speed",
+  "passed": true,
+  "conditions": {
+    "model": "a stand-in that answers at once",
+    "handbook": "posthog",
+    "path": "two model calls and four searches",
+    "times": "since the question was sent, as a browser sees them",
+    "slow": "95th percentile",
+    "slowest_allowed_ms": 500.0,
+    "place": "all parts in one process, the database in a container without fsync"
+  },
+  "sample_size": 60,
+  "results": {
+    "one_at_a_time": {
+      "saved": {
+        "median_ms": 15,
+        "slow_ms": 21,
+        "seen": 60
+      },
+      "understanding": {
+        "median_ms": 41,
+        "slow_ms": 51,
+        "seen": 60
+      },
+      "searching": {
+        "median_ms": 86,
+        "slow_ms": 95,
+        "seen": 60
+      },
+      "writing": {
+        "median_ms": 139,
+        "slow_ms": 149,
+        "seen": 60
+      },
+      "checking": {
+        "median_ms": 145,
+        "slow_ms": 155,
+        "seen": 60
+      },
+      "finished": {
+        "median_ms": 153,
+        "slow_ms": 165,
+        "seen": 60
+      },
+      "shown": {
+        "median_ms": 159,
+        "slow_ms": 173,
+        "seen": 60
+      }
+    },
+    "4_at_once": {
+      "saved": {
+        "median_ms": 46,
+        "slow_ms": 100,
+        "seen": 60
+      },
+      "understanding": {
+        "median_ms": 101,
+        "slow_ms": 174,
+        "seen": 60
+      },
+      "searching": {
+        "median_ms": 204,
+        "slow_ms": 306,
+        "seen": 60
+      },
+      "writing": {
+        "median_ms": 329,
+        "slow_ms": 393,
+        "seen": 60
+      },
+      "checking": {
+        "median_ms": 343,
+        "slow_ms": 407,
+        "seen": 60
+      },
+      "finished": {
+        "median_ms": 362,
+        "slow_ms": 420,
+        "seen": 60
+      },
+      "shown": {
+        "median_ms": 371,
+        "slow_ms": 425,
+        "seen": 60
+      }
+    }
+  },
+  "made_with": {
+    "commit": "none yet",
+    "uncommitted_changes": true,
+    "date": "2026-12-31",
+    "machine": "Windows AMD64, 12 threads",
+    "python": "3.14.7"
+  }
+}

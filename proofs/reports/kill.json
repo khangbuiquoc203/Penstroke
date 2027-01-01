@@ -1,0 +1,113 @@
+{
+  "name": "kill",
+  "passed": true,
+  "conditions": {
+    "lanes": 5,
+    "copies_in_each_lane": {
+      "front_door": 1,
+      "agent_worker": 2,
+      "tools_server": 1,
+      "action_service": 2
+    },
+    "models": "stand-ins",
+    "database": "on disk, with the settings of the image"
+  },
+  "sample_size": 625,
+  "results": {
+    "checks": {
+      "nothing was lost, doubled or recorded without approval": true,
+      "enough kills": true,
+      "enough requests": true,
+      "died at every point": true,
+      "the lost approvals of the first fault were noticed": true,
+      "the doubled records of the second fault were noticed": true
+    },
+    "kills": 300,
+    "kills_by_moment": {
+      "action_service, at any moment": 24,
+      "agent_worker, at any moment": 24,
+      "approval taken": 15,
+      "database, at any moment": 25,
+      "decision saved, no reply sent": 15,
+      "decision written, not committed": 15,
+      "front_door, at any moment": 23,
+      "model has replied": 15,
+      "outcome saved": 13,
+      "outcome written, not committed": 13,
+      "proposal saved, no reply sent": 11,
+      "proposal written, not committed": 15,
+      "question saved, no reply sent": 12,
+      "question taken": 15,
+      "question written, not committed": 15,
+      "result saved": 12,
+      "result written, not committed": 14,
+      "tools_server, at any moment": 24
+    },
+    "totals": {
+      "questions_lost": 0,
+      "questions_doubled": 0,
+      "questions_without_result": 0,
+      "approvals_lost": 0,
+      "approvals_recorded_twice": 0,
+      "recorded_without_approval": 0,
+      "audit_entries_missing_or_extra": 0,
+      "kept_for_operator": 0,
+      "questions": 625,
+      "approvals": 867,
+      "recorded": 867,
+      "audit_entries": 867,
+      "refused": 0,
+      "failed_questions": 111
+    },
+    "needed_an_operator": 3,
+    "errors_that_people_saw_and_tried_again": 4734,
+    "seconds_of_each_lane": [
+      210.5,
+      215.1,
+      217.8,
+      213.0,
+      221.0
+    ],
+    "controls": {
+      "decision and job saved apart": {
+        "questions_lost": 0,
+        "questions_doubled": 0,
+        "questions_without_result": 0,
+        "approvals_lost": 17,
+        "approvals_recorded_twice": 0,
+        "recorded_without_approval": 0,
+        "audit_entries_missing_or_extra": 0,
+        "kept_for_operator": 0,
+        "questions": 40,
+        "approvals": 28,
+        "recorded": 11,
+        "audit_entries": 11,
+        "refused": 0,
+        "failed_questions": 0
+      },
+      "outcome and end of job saved apart, no unique key": {
+        "questions_lost": 0,
+        "questions_doubled": 0,
+        "questions_without_result": 0,
+        "approvals_lost": 0,
+        "approvals_recorded_twice": 10,
+        "recorded_without_approval": 0,
+        "audit_entries_missing_or_extra": 0,
+        "kept_for_operator": 0,
+        "questions": 40,
+        "approvals": 28,
+        "recorded": 40,
+        "audit_entries": 40,
+        "refused": 12,
+        "failed_questions": 0
+      }
+    }
+  },
+  "made_with": {
+    "commit": "none yet",
+    "uncommitted_changes": true,
+    "date": "2026-12-31",
+    "machine": "Windows AMD64, 12 threads",
+    "python": "3.14.7"
+  }
+}

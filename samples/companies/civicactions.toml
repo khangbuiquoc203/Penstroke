@@ -1,0 +1,22 @@
+# A sample company. Limits, days and holidays are invented to try Penstroke with. They are not the
+# real company's rules, and Penstroke is not affiliated with it.
+slug = "civicactions"
+name = "CivicActions (sample, invented people)"
+time_zone = "America/New_York"
+work_week = [1, 2, 3, 4, 5]
+daily_questions = 500
+daily_questions_per_person = 100
+daily_proposals_per_person = 10
+model_policy = "standard"
+holidays = [
+    2027-01-01,
+    2027-05-31,
+    2027-07-05,
+    2027-09-06,
+    2027-11-25,
+    2027-12-24,
+]
+
+[leave_types]
+annual = "Paid time off"
+sick = "Sick leave"

@@ -1,0 +1,55 @@
+<section class="result" aria-live="polite" data-turn="{{ turn.turn_id }}" data-kind="{{ turn.kind or 'working' }}">
+{% if turn.content.balance %}
+  <p>Your leave in {{ turn.content.balance.year }}:</p>
+  <ul class="balance">
+    {% for left in turn.content.balance.balances %}
+      <li>{{ left.label }}: {{ left.remaining }} of {{ left.allowance }} days left</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+{% if turn.kind is none %}
+  <p class="step">Waiting</p>
+{% elif turn.kind == "answer" %}
+  {% for statement in turn.content.statements %}
+    <p><span class="text">{{ statement.text }}</span>
+      {% for label in statement.sources %}
+        <a class="citation" href="/turns/{{ turn.turn_id }}/citations/{{ label }}">{{ label }}</a>
+      {% endfor %}
+    </p>
+  {% endfor %}
+  <h3>Sources</h3>
+  <ul class="sources">
+    {% for passage in turn.content.passages %}
+      <li><a href="/turns/{{ turn.turn_id }}/citations/{{ passage.label }}">{{ passage.label }}</a>
+        {{ passage.page_title }}{% if passage.heading and passage.heading != passage.page_title %} › {{ passage.heading }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+{% elif turn.kind == "passages_only" %}
+  <p>Written answers are not available right now. These parts of the handbook may help.</p>
+  {% for passage in turn.content.passages %}
+    <blockquote>
+      <p class="from"><a href="/turns/{{ turn.turn_id }}/citations/{{ passage.label }}">{{ passage.label }}</a>
+        {{ passage.page_title }}{% if passage.heading and passage.heading != passage.page_title %} › {{ passage.heading }}{% endif %}</p>
+      <p class="text">{{ passage.text }}</p>
+    </blockquote>
+  {% endfor %}
+{% elif turn.kind == "needs_details" %}
+  <p>One more detail is needed:</p>
+  <p class="text">{{ turn.content.question_back }}</p>
+{% elif turn.kind == "proposal" and turn.content.proposal_id in cards %}
+  {% with card = cards[turn.content.proposal_id] %}{% include "card.html" %}{% endwith %}
+{% elif turn.kind == "limit_reached" and turn.content.next_possible_on %}
+  <p>You have reached today's limit for leave requests, so none was made. You can ask again on {{ turn.content.next_possible_on | long_date }}.</p>
+{% elif turn.kind == "not_found" and turn.content.balance %}
+  <p>I found nothing more about this in your handbook.</p>
+{% elif turn.kind == "not_found" %}
+  <p>I could not find an answer to this in your handbook.</p>
+{% elif turn.kind == "no_handbook" %}
+  <p>Your company has not published a handbook here yet.</p>
+{% else %}
+  <p>This question failed. Please ask again.</p>
+{% endif %}
+{% if turn.content.left_out %}
+  <p class="note">Your message held more than one request. Please ask the rest separately.</p>
+{% endif %}
+</section>

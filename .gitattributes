@@ -1,0 +1,3 @@
+# Line endings must be LF: CRLF breaks shell and SQL files inside containers.
+* text=auto eol=lf
+*.png binary

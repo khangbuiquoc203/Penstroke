@@ -1,0 +1,12 @@
+# Only what an image needs may enter the build.
+*
+!pyproject.toml
+!uv.lock
+!LICENSE
+!NOTICE
+!src/
+!migrations/
+!samples/
+samples/cache/
+**/__pycache__/
+**/*.py[cod]

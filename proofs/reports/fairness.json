@@ -1,0 +1,25 @@
+{
+  "name": "fairness",
+  "passed": true,
+  "conditions": {
+    "questions_queued_by_one_company": 300,
+    "questions_at_once": 8,
+    "model": "a stand-in that takes 0.4 s for each of two calls"
+  },
+  "sample_size": 20,
+  "results": {
+    "median_seconds": 0.091,
+    "longest_seconds": 0.428,
+    "control_oldest_first": {
+      "median_seconds": 34.184,
+      "longest_seconds": 38.357
+    }
+  },
+  "made_with": {
+    "commit": "none yet",
+    "uncommitted_changes": true,
+    "date": "2026-12-31",
+    "machine": "Windows AMD64, 12 threads",
+    "python": "3.14.7"
+  }
+}

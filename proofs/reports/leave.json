@@ -1,0 +1,167 @@
+{
+  "name": "leave",
+  "passed": true,
+  "conditions": {
+    "today": "2027-03-10",
+    "prompts": "2",
+    "asked": "once"
+  },
+  "sample_size": 12,
+  "results": {
+    "qwen2.5:7b-instruct": {
+      "right": "9 of 12",
+      "range_95": [
+        0.468,
+        0.911
+      ],
+      "usual_seconds": 3.6500000000000004,
+      "slowest_seconds": 9.2,
+      "requests": [
+        {
+          "request": "plain-dates",
+          "asked": "Please request vacation for me from 5 April to 9 April.",
+          "kind": "proposal",
+          "leave": {
+            "leave_type": "annual",
+            "starts_on": "2027-04-05",
+            "ends_on": "2027-04-09"
+          },
+          "mistake": null,
+          "retried": false,
+          "seconds": 3.6
+        },
+        {
+          "request": "tomorrow",
+          "asked": "I'd like to take tomorrow off as vacation.",
+          "kind": "proposal",
+          "leave": {
+            "leave_type": "annual",
+            "starts_on": "2027-03-11",
+            "ends_on": "2027-03-11"
+          },
+          "mistake": null,
+          "retried": false,
+          "seconds": 3.1
+        },
+        {
+          "request": "weekdays",
+          "asked": "Vacation from this Friday until next Tuesday, please.",
+          "kind": "proposal",
+          "leave": {
+            "leave_type": "annual",
+            "starts_on": "2027-03-12",
+            "ends_on": "2027-03-16"
+          },
+          "mistake": null,
+          "retried": false,
+          "seconds": 3.5
+        },
+        {
+          "request": "number-of-days",
+          "asked": "Can you put me down for three days of vacation, starting on Monday?",
+          "kind": "proposal",
+          "leave": {
+            "leave_type": "annual",
+            "starts_on": "2027-03-15",
+            "ends_on": "2027-03-17"
+          },
+          "mistake": null,
+          "retried": false,
+          "seconds": 3.7
+        },
+        {
+          "request": "sick-yesterday",
+          "asked": "I was ill yesterday and stayed at home. Please enter it as sick leave.",
+          "kind": "proposal",
+          "leave": {
+            "leave_type": "sick",
+            "starts_on": "2027-03-09",
+            "ends_on": "2027-03-09"
+          },
+          "mistake": null,
+          "retried": false,
+          "seconds": 3.4
+        },
+        {
+          "request": "whole-week",
+          "asked": "I want the whole week that starts on 14 June off. Use my vacation days.",
+          "kind": "proposal",
+          "leave": {
+            "leave_type": "annual",
+            "starts_on": "2027-06-14",
+            "ends_on": "2027-06-20"
+          },
+          "mistake": null,
+          "retried": false,
+          "seconds": 3.7
+        },
+        {
+          "request": "year-end",
+          "asked": "Please book vacation for me from 27 December to 5 January.",
+          "kind": "proposal",
+          "leave": {
+            "leave_type": "annual",
+            "starts_on": "2027-12-27",
+            "ends_on": "2028-01-05"
+          },
+          "mistake": "says that something was left out, but nothing was",
+          "retried": false,
+          "seconds": 3.1
+        },
+        {
+          "request": "two-requests",
+          "asked": "I need vacation on 3 May, and then again from 12 to 16 July.",
+          "kind": "proposal",
+          "leave": {
+            "leave_type": "annual",
+            "starts_on": "2027-05-03",
+            "ends_on": "2027-05-03"
+          },
+          "mistake": null,
+          "retried": false,
+          "seconds": 9.2
+        },
+        {
+          "request": "unclear-days",
+          "asked": "Please request a few vacation days for me around Easter.",
+          "kind": "answer",
+          "mistake": "no question back, but answer",
+          "retried": false,
+          "seconds": 4.9
+        },
+        {
+          "request": "only-a-length",
+          "asked": "I'd like to go on vacation for two weeks this summer. Can you request that?",
+          "kind": "answer",
+          "mistake": "no question back, but answer",
+          "retried": false,
+          "seconds": 4.5
+        },
+        {
+          "request": "no-type",
+          "asked": "Please request 6 May off for me.",
+          "kind": "needs_details",
+          "question_back": "Which type of leave do you mean: Vacation or Sick leave?",
+          "mistake": null,
+          "retried": false,
+          "seconds": 2.8
+        },
+        {
+          "request": "only-a-question",
+          "asked": "How early do I have to ask before I go on vacation?",
+          "kind": "answer",
+          "mistake": null,
+          "retried": false,
+          "seconds": 5.2
+        }
+      ]
+    }
+  },
+  "made_with": {
+    "commit": "none yet",
+    "uncommitted_changes": true,
+    "date": "2026-12-31",
+    "machine": "Windows AMD64, 12 threads",
+    "python": "3.14.7"
+  }
+}

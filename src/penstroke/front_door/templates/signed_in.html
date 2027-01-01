@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block head %}
+  <meta name="request-token" content="{{ who.request_token }}">
+  <script src="/static/app.js" defer></script>
+{% endblock %}
+{% block header %}
+  <header>
+    <a class="name" href="/">Penstroke</a>
+    <span class="who">{{ who.name }}</span>
+    <button type="button" id="sign-out" class="quiet">Sign out</button>
+  </header>
+{% endblock %}

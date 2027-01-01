@@ -1,0 +1,8 @@
+{% extends "signed_in.html" %}
+{% block title %}{{ passage.label }} · Penstroke{% endblock %}
+{% block content %}
+  <h1>{{ passage.page_title }}</h1>
+  {% if passage.heading and passage.heading != passage.page_title %}<h2>{{ passage.heading }}</h2>{% endif %}
+  <p class="note">A copy of the handbook, as it was when the answer was written. From {{ passage.page_path }}.</p>
+  <p class="text passage">{{ passage.text }}</p>
+{% endblock %}

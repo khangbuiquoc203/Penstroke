@@ -1,0 +1,217 @@
+# Who may do what in the database, and which wall each table has.
+# Tests and `penstroke check walls` compare this file with the live database, in both directions.
+#
+# Permissions: read, add, change, delete. An account that is not listed for a table has none.
+# Walls: "company" (company must match), "person" (company and person must match), or "none".
+# The cleanup account is the one exception: for private tables it needs only the company to match.
+# cleanup_reads: the only columns that it can read.
+# set_by_database: columns that no account may fill in. change_only: the only columns to change.
+
+[accounts]
+front_door = "penstroke_front_door"
+agent_worker = "penstroke_agent_worker"
+tools_server = "penstroke_tools_server"
+action_service = "penstroke_action_service"
+ingestion = "penstroke_ingestion"
+operator = "penstroke_operator" # only the operator command
+migration = "penstroke_migration" # owns every table; only `penstroke migrate`
+cleanup = "penstroke_cleanup" # only `retention run`, `person forget`, `company remove`
+
+# --- Company settings ---
+
+[tables.company]
+wall = "company"
+front_door = ["read"]
+agent_worker = ["read"]
+tools_server = ["read"]
+action_service = ["read"]
+ingestion = ["read"]
+operator = ["read", "add", "change"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id"]
+
+[tables.company_holiday]
+wall = "company"
+front_door = ["read"]
+agent_worker = ["read"]
+tools_server = ["read"]
+action_service = ["read"]
+ingestion = ["read"]
+operator = ["read", "add", "change", "delete"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id"]
+
+[tables.leave_type]
+wall = "company"
+front_door = ["read"]
+agent_worker = ["read"]
+tools_server = ["read"]
+action_service = ["read"]
+ingestion = ["read"]
+operator = ["read", "add", "change", "delete"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id"]
+
+[tables.employee]
+wall = "person"
+tools_server = ["read"]
+action_service = ["read"]
+operator = ["read", "add", "change"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "person_no"]
+
+[tables.leave_allowance]
+wall = "person"
+tools_server = ["read"]
+action_service = ["read"]
+operator = ["read", "add", "change"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "person_no"]
+
+# --- Handbooks ---
+
+[tables.handbook_version]
+wall = "company"
+set_by_database = ["published_at"]
+tools_server = ["read"]
+ingestion = ["read", "add"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "version_id", "published_at"]
+
+[tables.passage]
+wall = "company"
+set_by_database = ["search_text"]
+tools_server = ["read"]
+ingestion = ["add"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "version_id"]
+
+# --- Conversations ---
+
+[tables.conversation]
+wall = "person"
+set_by_database = ["created_at"]
+front_door = ["read", "add"]
+agent_worker = ["read"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "person_no", "conversation_id", "created_at"]
+
+[tables.message]
+wall = "person"
+set_by_database = ["created_at"]
+front_door = ["read", "add"]
+agent_worker = ["read"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "person_no", "message_id", "conversation_id", "created_at"]
+
+[tables.turn]
+wall = "person"
+set_by_database = ["created_at"]
+front_door = ["read", "add"]
+agent_worker = ["read"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "person_no", "turn_id", "message_id", "created_at"]
+
+[tables.turn_pin]
+wall = "person"
+tools_server = ["read", "add"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "person_no", "turn_id"]
+
+[tables.turn_result]
+wall = "person"
+set_by_database = ["created_at"]
+front_door = ["read"]
+agent_worker = ["read", "add"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "person_no", "turn_id"]
+
+[tables.company_usage]
+wall = "company"
+change_only = ["questions"]
+front_door = ["read", "add", "change"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "day"]
+
+# --- Proposals and actions: only ever added ---
+
+[tables.proposal]
+wall = "person"
+set_by_database = ["created_at", "expires_at"]
+front_door = ["read"]
+tools_server = ["read", "add"]
+action_service = ["read"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "person_no", "proposal_id", "created_at"]
+
+[tables.decision]
+wall = "person"
+set_by_database = ["decided_at"]
+front_door = ["read", "add"]
+action_service = ["read"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "person_no", "decision_id", "proposal_id", "decided_at"]
+
+[tables.action]
+wall = "person"
+set_by_database = ["acted_at"]
+front_door = ["read"]
+tools_server = ["read"]
+action_service = ["read", "add"]
+operator = ["read"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "person_no", "acted_at"]
+
+[tables.audit_entry]
+wall = "person"
+set_by_database = ["acted_at"]
+action_service = ["add"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "person_no", "acted_at"]
+
+# --- Queues: no wall, so identifiers and the credential only. `columns` lists all of them ---
+
+[tables.turn_queue]
+wall = "none"
+columns = [
+    "company_id",
+    "turn_id",
+    "credential",
+    "attempts",
+    "lease_number",
+    "leased_until",
+    "queued_at",
+]
+set_by_database = ["attempts", "lease_number", "leased_until", "queued_at"]
+change_only = ["attempts", "lease_number", "leased_until"]
+front_door = ["add"]
+agent_worker = ["read", "change", "delete"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "turn_id"]
+
+[tables.action_queue]
+wall = "none"
+columns = [
+    "company_id",
+    "person_no",
+    "proposal_id",
+    "decision_id",
+    "attempts",
+    "lease_number",
+    "leased_until",
+    "queued_at",
+    "needs_operator",
+]
+set_by_database = ["attempts", "lease_number", "leased_until", "queued_at", "needs_operator"]
+change_only = ["attempts", "lease_number", "leased_until", "needs_operator"]
+front_door = ["add"]
+action_service = ["read", "change", "delete"]
+operator = ["read", "change"]
+cleanup = ["delete"]
+cleanup_reads = ["company_id", "person_no", "decision_id"]
+
+# --- Bookkeeping of `penstroke migrate` ---
+
+[tables.applied_migration]
+wall = "none"
+columns = ["name", "sha256", "applied_at"]

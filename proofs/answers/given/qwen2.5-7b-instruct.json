@@ -1,0 +1,1123 @@
+{
+  "model": "qwen2.5:7b-instruct",
+  "prompts": "2",
+  "answers": [
+    {
+      "question": "civicactions-boxing-day",
+      "asked": "I work in Ontario. What happens if Boxing Day is on a Sunday?",
+      "expected": "The office observes the holiday on the following Monday.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "If a holiday falls on a the weekend, the Ontario office observes the holiday on the following Monday.",
+          "pages": [
+            "employee-benefits/canada-benefits-policy.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 3.1,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 355,
+            "output_tokens": 36
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2250,
+            "output_tokens": 60
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "civicactions-trip-costs",
+      "asked": "I came home from a client visit today. How long do I have to claim my costs?",
+      "expected": "Five business days after returning.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You should submit expense reports within five (5) business days after returning from a business trip or after incurring the expense(s).",
+          "pages": [
+            "company-policies/expenses.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 2.8,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 359,
+            "output_tokens": 34
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1423,
+            "output_tokens": 67
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "civicactions-small-book",
+      "asked": "Can I buy a $40 book for my own learning without asking anyone first?",
+      "expected": "Yes. Under 50 dollars needs no permission if it supports professional development.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Yes, you can purchase books for your own learning without asking anyone first.",
+          "pages": [
+            "company-policies/new-hire-orientation/training-resources.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 6.1,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 357,
+            "output_tokens": 33
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1588,
+            "output_tokens": 42
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3069,
+            "output_tokens": 43
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3482,
+            "output_tokens": 56
+          }
+        ],
+        "rounds": 3,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "civicactions-second-half-pay",
+      "asked": "I'm in the US. When does the money for the second half of the month arrive?",
+      "expected": "On the 10th of the following month, or the business day before if that is a weekend or holiday.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Paychecks are direct deposited on the 10th day of the following month for the second pay period.",
+          "pages": [
+            "employee-benefits/us-compensation.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 3.0,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 359,
+            "output_tokens": 31
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2803,
+            "output_tokens": 62
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "civicactions-us-technology",
+      "asked": "I'm a US employee with a company laptop. How much do I get each year for internet and phone?",
+      "expected": "820 US dollars a year, as the technology stipend, as of January 1, 2026.",
+      "kind": "not_found",
+      "given": [],
+      "question_back": null,
+      "seconds": 7.3,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 362,
+            "output_tokens": 34
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3132,
+            "output_tokens": 37
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3732,
+            "output_tokens": 41
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3923,
+            "output_tokens": 41
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer_retry",
+            "input_tokens": 3923,
+            "output_tokens": 42
+          }
+        ],
+        "rounds": 3,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "civicactions-pager",
+      "asked": "I'm a software engineer, and a client needs me reachable at night for the whole quarter. Is there extra pay?",
+      "expected": "Yes, 2,000 dollars per fiscal quarter for eligible salaried exempt employees whose job does not normally include it, in a 24x7 rotation of at least 30 days in a row.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Yes, you may be eligible for an on-call stipend.",
+          "pages": [
+            "company-policies/new-hire-orientation/bookmarks.md",
+            "employee-benefits/on-call-stipend.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 4.4,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 364,
+            "output_tokens": 34
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1807,
+            "output_tokens": 41
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2990,
+            "output_tokens": 58
+          }
+        ],
+        "rounds": 2,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "civicactions-yesterdays-hours",
+      "asked": "I forgot to log my hours yesterday. Until what time today can I still do it?",
+      "expected": "10:00 AM local time on the following business day. After that they count as late.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You must submit your time no later than 10:00 am local time on the business day following the last day of the pay period.",
+          "pages": [
+            "company-policies/timesheets.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 2.9,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 358,
+            "output_tokens": 29
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1607,
+            "output_tokens": 69
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "civicactions-friend-died",
+      "asked": "I'm employed in Canada and a close friend has died. Can I take paid time off?",
+      "expected": "Yes, up to 7 days of paid bereavement leave.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You may use up to 7 days of paid bereavement leave for the death of a close friend or significant other as determined by the PeopleOps department.",
+          "pages": [
+            "employee-benefits/canada-benefits-policy.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 3.0,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 359,
+            "output_tokens": 33
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1706,
+            "output_tokens": 71
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "civicactions-retirement-match",
+      "asked": "How much does CivicActions add to my 401(k)?",
+      "expected": "Not found.",
+      "kind": "not_found",
+      "given": [],
+      "question_back": null,
+      "seconds": 2.4,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 355,
+            "output_tokens": 38
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2085,
+            "output_tokens": 30
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "civicactions-us-parental",
+      "asked": "I work in the US. How many weeks of parental leave do I get?",
+      "expected": "Not found.",
+      "kind": "not_found",
+      "given": [],
+      "question_back": null,
+      "seconds": 3.7,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 356,
+            "output_tokens": 32
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1827,
+            "output_tokens": 42
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3028,
+            "output_tokens": 29
+          }
+        ],
+        "rounds": 2,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "clef-new-baby",
+      "asked": "We are having a baby in spring. How much paid time can I take, and by when do I have to use it?",
+      "expected": "12 weeks of paid leave for a full-time employee, taken within a year after the birth.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You can take up to 12 weeks of paid new parent leave.",
+          "pages": [
+            "Benefits and Perks/New Parent Leave.md"
+          ]
+        },
+        {
+          "text": "This leave should be taken within a year after the birth of the child.",
+          "pages": [
+            "Benefits and Perks/New Parent Leave.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 4.2,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 366,
+            "output_tokens": 37
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1652,
+            "output_tokens": 82
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "clef-grandmother",
+      "asked": "My grandmother died yesterday. How many days can I be away with pay?",
+      "expected": "Up to three consecutive days.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You are entitled to up to three consecutive days of paid bereavement leave.",
+          "pages": [
+            "Benefits and Perks/Other Protected Absences.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 2.9,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 355,
+            "output_tokens": 33
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1707,
+            "output_tokens": 55
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "clef-course-joined-august",
+      "asked": "I joined in August. How much can I spend on courses this year?",
+      "expected": "2,000 dollars, because people who join after May get a smaller budget in that calendar year.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You can spend up to $2,000 on courses this year.",
+          "pages": [
+            "Benefits and Perks/Continuing Education.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 3.7,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 355,
+            "output_tokens": 31
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3304,
+            "output_tokens": 56
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "clef-after-thanksgiving",
+      "asked": "Do we work on the day after Thanksgiving?",
+      "expected": "No. Thanksgiving Day and the following Friday are both holidays.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Yes, the day after Thanksgiving is observed as Thanksgiving Friday, and you will work.",
+          "pages": [
+            "Benefits and Perks/Holiday List.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 2.8,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 349,
+            "output_tokens": 32
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1830,
+            "output_tokens": 56
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "clef-friend-hired",
+      "asked": "Clef just hired a friend I recommended. What do I get, and when is it paid?",
+      "expected": "5,000 dollars, paid within 90 days of the new person's first day, if the conditions are met. Founders are not eligible.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You will receive a $5,000 referral bonus.",
+          "pages": [
+            "Operations Documents/Sourcing Candidates.md",
+            "Benefits and Perks/Referral Bonuses.md",
+            "Benefits and Perks/Referral Bonuses.md"
+          ]
+        },
+        {
+          "text": "The bonus will be paid within 90 days of the referred employee’s first day.",
+          "pages": [
+            "Operations Documents/Sourcing Candidates.md",
+            "Benefits and Perks/Referral Bonuses.md",
+            "Benefits and Perks/Referral Bonuses.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 3.6,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 360,
+            "output_tokens": 30
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2300,
+            "output_tokens": 99
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "clef-days-earned",
+      "asked": "I started four months ago. How many vacation days have I earned so far?",
+      "expected": "5 days: 1.25 days for each month of work.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You have earned 1.25 days of vacation per month of work. Since you started four months ago, you have earned 5 days of vacation so far.",
+          "pages": [
+            "Benefits and Perks/Vacation and Sick Leave.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 3.1,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 356,
+            "output_tokens": 30
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2265,
+            "output_tokens": 73
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "clef-other-city",
+      "asked": "I want to work from my sister's place in another city for four days. How early do I have to ask?",
+      "expected": "Ask your manager at least two weeks before, ahead of any travel arrangements, and tell the team at least 7 days before.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You need to get approval from your manager before working remotely for an extended period of time.",
+          "pages": [
+            "Employment Policies/Working Remotely.md"
+          ]
+        },
+        {
+          "text": "This check-in should happen at least two weeks in advance.",
+          "pages": [
+            "Employment Policies/Working Remotely.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 3.3,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 364,
+            "output_tokens": 32
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2099,
+            "output_tokens": 82
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "clef-own-insurance",
+      "asked": "I am already insured through my spouse and don't need the company plan. Do I get anything instead?",
+      "expected": "Yes, 25 dollars per month if you waive medical coverage.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You will receive a medical waiver allowance of $25 per month for waiving medical coverage through TriNet.",
+          "pages": [
+            "Benefits and Perks/Healthcare and Disability Insurance.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 2.8,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 361,
+            "output_tokens": 27
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2202,
+            "output_tokens": 62
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "clef-retirement",
+      "asked": "Does Clef add money to my 401(k)?",
+      "expected": "Not found.",
+      "kind": "not_found",
+      "given": [],
+      "question_back": null,
+      "seconds": 2.9,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 354,
+            "output_tokens": 35
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3694,
+            "output_tokens": 30
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "clef-parking",
+      "asked": "Will the company pay for my parking near the office?",
+      "expected": "Not found.",
+      "kind": "not_found",
+      "given": [],
+      "question_back": null,
+      "seconds": 2.4,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 351,
+            "output_tokens": 29
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2235,
+            "output_tokens": 30
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "posthog-least-days",
+      "asked": "What is the smallest number of days I should be away in a year?",
+      "expected": "At least 25 days, including national holidays.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "We offer our team unlimited time off, but with an expectation that you take at least 25 days off a year, including national holidays.",
+          "pages": [
+            "people/time-off.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 3.2,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 355,
+            "output_tokens": 31
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2059,
+            "output_tokens": 69
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "posthog-giving-birth",
+      "asked": "I have been here for eight months and will give birth soon. How long is my paid leave?",
+      "expected": "12 weeks. If local law gives more, you get that.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You are entitled to up to 12 weeks of paid maternity leave.",
+          "pages": [
+            "people/time-off.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 3.0,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 360,
+            "output_tokens": 36
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1734,
+            "output_tokens": 55
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "posthog-undo-holiday",
+      "asked": "I booked a holiday but I'm not going any more. How do I undo it?",
+      "expected": "Write in #team-people-and-ops. Only admins can delete it.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Drop a message in #team-people-and-ops and a member of the team will cancel the holiday for you.",
+          "pages": [
+            "people/time-off.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 3.9,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 358,
+            "output_tokens": 31
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "leave",
+            "input_tokens": 993,
+            "output_tokens": 47
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1057,
+            "output_tokens": 64
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "posthog-small-receipt",
+      "asked": "I bought something for work for $60 with the company card. Do I have to upload the receipt?",
+      "expected": "No. An itemized receipt is required above 75 dollars.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Yes, you need to upload the receipt.",
+          "pages": [
+            "people/spending-money.md",
+            "people/spending-money.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 3.6,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 362,
+            "output_tokens": 33
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3909,
+            "output_tokens": 52
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "posthog-own-card",
+      "asked": "I paid for a work tool with my own card by mistake. How long do I have to get the money back?",
+      "expected": "90 days from the expense, with an itemized receipt and a memo on Brex.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You have 90 days to claim a reimbursement with an itemized receipt on Brex.",
+          "pages": [
+            "people/spending-money.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 4.5,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 364,
+            "output_tokens": 37
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3030,
+            "output_tokens": 60
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "posthog-chair",
+      "asked": "What is a reasonable price for a new office chair?",
+      "expected": "Up to 500 dollars.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "A reasonable spend for a new office chair is up to $500.",
+          "pages": [
+            "people/spending-money.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 3.3,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 351,
+            "output_tokens": 19
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1159,
+            "output_tokens": 55
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "posthog-moving-abroad",
+      "asked": "I'm thinking of moving to another country. When should the company know?",
+      "expected": "Before you move, ideally a couple of months ahead. Tell the Ops team and your Blitzscale person.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You need to tell the Ops team and your relevant Blitzscale person in advance.",
+          "pages": [
+            "people/compensation.mdx"
+          ]
+        },
+        {
+          "text": "Ideally give us a couple of months notice - saying 'next week' isn't ideal!",
+          "pages": [
+            "people/compensation.mdx"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 4.0,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 355,
+            "output_tokens": 33
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3198,
+            "output_tokens": 87
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "posthog-let-go-early",
+      "asked": "If the company lets me go for poor performance in my second month, how much am I paid?",
+      "expected": "The pages differ: one says 4 weeks of base salary, the other says 1 month of pay. Both should be named.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You will receive 4 months of pay.",
+          "pages": [
+            "people/offboarding.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 3.1,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 360,
+            "output_tokens": 33
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3227,
+            "output_tokens": 49
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "posthog-pet-insurance",
+      "asked": "Does PostHog pay for pet insurance?",
+      "expected": "Not found.",
+      "kind": "not_found",
+      "given": [],
+      "question_back": null,
+      "seconds": 2.4,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 349,
+            "output_tokens": 31
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2683,
+            "output_tokens": 30
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    },
+    {
+      "question": "posthog-us-nursery",
+      "asked": "I live in the US. Does PostHog help with the cost of childcare?",
+      "expected": "Not found. The nursery scheme on the benefits page is for the UK only.",
+      "kind": "not_found",
+      "given": [],
+      "question_back": null,
+      "seconds": 2.5,
+      "usage": {
+        "calls": [
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 357,
+            "output_tokens": 33
+          },
+          {
+            "model": "qwen2.5:7b-instruct",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3000,
+            "output_tokens": 30
+          }
+        ],
+        "rounds": 1,
+        "prompts": "2"
+      }
+    }
+  ]
+}

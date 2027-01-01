@@ -1,0 +1,83 @@
+[project]
+name = "penstroke"
+version = "0.1.0.dev0"
+description = "A handbook assistant that acts only on a person's decision"
+requires-python = "==3.14.*"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+classifiers = ["Development Status :: 3 - Alpha", "Private :: Do Not Upload"]
+# What `core` needs. Every part gets these.
+dependencies = [
+    "psycopg[binary,pool]==3.3.11",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "pyjwt[crypto]==2.15.1",
+    "tzdata==2026.6", # small images and Windows have no list of time zones
+]
+
+[project.scripts]
+penstroke = "penstroke.ops.main:main"
+
+# One group per part, so that each image holds only what its part needs.
+# The action service needs nothing beyond `core`.
+[dependency-groups]
+front-door = ["httpx2==2.18.4", "jinja2==3.1.6", "starlette==1.11.2", "uvicorn==0.58.0"]
+agent-worker = ["anthropic==2.25.0", "langgraph==1.3.6", "mcp==2.4.1"]
+tools-server = ["mcp==2.4.1", "starlette==1.11.2", "uvicorn==0.58.0", { include-group = "embedding" }]
+action-service = []
+ingestion = ["markdown-it-py==4.4.0", "pyyaml==6.0.5", { include-group = "embedding" }]
+embedding = ["fastembed==0.10.1", "truststore==0.10.5"]
+ops = ["truststore==0.10.5", { include-group = "ingestion" }]
+test-sign-in = ["starlette==1.11.2", "uvicorn==0.58.0"]
+dev = [
+    "hypothesis==6.179.0",
+    "mypy==2.5.0",
+    "numpy==2.6.0",
+    "playwright==1.66.1",
+    "pytest==9.2.0",
+    "pytest-xdist==3.9.0",
+    "ruff==0.17.8",
+    "types-pyyaml==6.0.12.20261230",
+]
+
+[build-system]
+requires = ["uv_build==0.12.19"]
+build-backend = "uv_build"
+
+[tool.uv]
+required-version = ">=0.12.19"
+default-groups = "all"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "."]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812", # conflicts with the formatter
+    "CPY001", # LICENSE and NOTICE cover every file
+    "D107", "D203", "D213", # the class docstring is enough; the other two contradict D211 and D212
+    "S603", "S607", # our scripts start fixed commands, never user input
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D103", "D104", "ISC004", "PLR2004", "S101"] # test names explain themselves; plain numbers and asserts
+"tests/controls/**" = ["SLF001"] # they take protections out from inside
+"{proofs,scripts}/**" = ["T201"] # these print their results
+"src/penstroke/{action_service,agent_worker,front_door,ops,test_sign_in,tools_server}/main.py" = ["T201"] # a command prints; a server says why it cannot start
+
+[tool.mypy]
+strict = true
+files = ["src", "tests", "proofs", "scripts"]
+mypy_path = "src"
+explicit_package_bases = true
+
+[tool.pytest]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["--strict-markers", "--strict-config", "-ra"]
+markers = [
+    "control: a protection is removed on purpose, and the check must notice",
+    "real_model: calls a paid model provider; never runs by default",
+]

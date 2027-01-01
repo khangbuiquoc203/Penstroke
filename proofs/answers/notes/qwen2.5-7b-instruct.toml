@@ -1,0 +1,9 @@
+about = "0b111a156c65b918"
+read_by = "an agent"
+checked_by = ""
+
+[wrong]
+civicactions-yesterdays-hours = "gives the deadline for the end of a pay period instead of the daily one"
+clef-after-thanksgiving = "says that people work on that day, although it is a holiday"
+posthog-small-receipt = "says that a receipt is needed below 75 dollars"
+posthog-let-go-early = "says 4 months of pay. One page says 4 weeks and another 1 month, and both should be named"

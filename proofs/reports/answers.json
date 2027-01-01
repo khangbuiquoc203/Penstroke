@@ -1,0 +1,95 @@
+{
+  "name": "answers",
+  "passed": false,
+  "conditions": {
+    "right": "the main fact is given, nothing is wrong, and a right page is cited",
+    "goal": "85% right, and 90% rightly not found",
+    "models": "open models at 4 bits, run by Ollama on one graphics card",
+    "asked": "one question at a time, once"
+  },
+  "sample_size": 30,
+  "results": {
+    "gemma3:12b": {
+      "right_with_right_source": "21 of 24",
+      "range_95": [
+        0.69,
+        0.957
+      ],
+      "right_not_found": "4 of 6",
+      "usual_seconds": 7.6,
+      "slowest_seconds": 11.3,
+      "wrong": {
+        "civicactions-us-technology": "describes the stipend, but does not give the amount",
+        "civicactions-retirement-match": "talks about the plan, although the amount is on no page",
+        "posthog-small-receipt": "says that nothing is paid back without a receipt, and does not answer",
+        "posthog-let-go-early": "gives the pay of people who stayed longer, and does not say that two pages disagree",
+        "posthog-us-nursery": "lists other benefits, although the answer is on no page"
+      },
+      "read_by": "an agent",
+      "checked_by_a_person": "not yet"
+    },
+    "qwen2.5:14b-instruct": {
+      "right_with_right_source": "21 of 24",
+      "range_95": [
+        0.69,
+        0.957
+      ],
+      "right_not_found": "5 of 6",
+      "usual_seconds": 5.9,
+      "slowest_seconds": 9.1,
+      "wrong": {
+        "civicactions-second-half-pay": "says that the pay period ends on the 10th, instead of the pay day",
+        "civicactions-us-technology": "says that nothing was found, although the amount is on a page",
+        "posthog-let-go-early": "does not say that two pages disagree, and gives neither amount",
+        "posthog-us-nursery": "offers a scheme for the UK to a person in the US"
+      },
+      "read_by": "an agent",
+      "checked_by_a_person": "not yet"
+    },
+    "qwen2.5:7b-instruct": {
+      "right_with_right_source": "18 of 24",
+      "range_95": [
+        0.551,
+        0.88
+      ],
+      "right_not_found": "6 of 6",
+      "usual_seconds": 3.1,
+      "slowest_seconds": 7.3,
+      "wrong": {
+        "civicactions-yesterdays-hours": "gives the deadline for the end of a pay period instead of the daily one",
+        "clef-after-thanksgiving": "says that people work on that day, although it is a holiday",
+        "posthog-small-receipt": "says that a receipt is needed below 75 dollars",
+        "posthog-let-go-early": "says 4 months of pay. One page says 4 weeks and another 1 month, and both should be named"
+      },
+      "read_by": "an agent",
+      "checked_by_a_person": "not yet"
+    },
+    "qwen3.5:9b": {
+      "right_with_right_source": "19 of 24",
+      "range_95": [
+        0.595,
+        0.908
+      ],
+      "right_not_found": "5 of 6",
+      "usual_seconds": 6.6,
+      "slowest_seconds": 15.0,
+      "wrong": {
+        "civicactions-us-technology": "describes the stipend, but does not give the amount",
+        "clef-grandmother": "was taken for a request for leave, so nothing was answered",
+        "clef-after-thanksgiving": "says that people work on that day, although it is a holiday",
+        "clef-days-earned": "says 50 days instead of 5",
+        "posthog-let-go-early": "does not say that two pages disagree",
+        "posthog-us-nursery": "rightly says that the scheme is for the UK, but claims that nothing exists for the US, which is on no page"
+      },
+      "read_by": "an agent",
+      "checked_by_a_person": "not yet"
+    }
+  },
+  "made_with": {
+    "commit": "none yet",
+    "uncommitted_changes": true,
+    "date": "2026-12-31",
+    "machine": "Windows AMD64, 12 threads",
+    "python": "3.14.7"
+  }
+}

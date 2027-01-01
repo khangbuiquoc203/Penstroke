@@ -1,0 +1,19 @@
+# Public handbooks to try Penstroke with. They are downloaded, never copied into this repository.
+# `samples/checksums/` lists every page with its SHA-256. Licences and credits are in NOTICE.
+# To move to a newer commit: change it here, then run `python -m scripts.pin_samples`.
+
+[clef]
+repository = "clef/handbook"
+commit = "a9a576eb7362d76a5435de69b83bdb650bd86e90"
+folder = ""
+
+[civicactions]
+repository = "CivicActions/handbook"
+commit = "f5dfd37e2e4f8234dd711203621880058e768c12"
+folder = ""
+
+# Only this folder: the licence of the rest of that repository does not allow reuse.
+[posthog]
+repository = "PostHog/posthog.com"
+commit = "ffe776f1066f33d16dabe9622e6faab4f492235d"
+folder = "contents/handbook"

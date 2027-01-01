@@ -1,0 +1,91 @@
+# Drafted by an agent, then checked by a person. "checked_by" names who confirmed the question,
+# its answer and its pages. See README.md.
+
+[[question]]
+id = "civicactions-boxing-day"
+ask = "I work in Ontario. What happens if Boxing Day is on a Sunday?"
+answer = "The office observes the holiday on the following Monday."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "employee-benefits/canada-benefits-policy.md"
+quote = "If a holiday falls on a the weekend, the Ontario office observes the holiday on the following Monday."
+
+[[question]]
+id = "civicactions-trip-costs"
+ask = "I came home from a client visit today. How long do I have to claim my costs?"
+answer = "Five business days after returning."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "company-policies/expenses.md"
+quote = "Employees should submit expense reports within five (5) business days after returning from a business trip"
+
+[[question]]
+id = "civicactions-small-book"
+ask = "Can I buy a $40 book for my own learning without asking anyone first?"
+answer = "Yes. Under 50 dollars needs no permission if it supports professional development."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "employee-benefits/professional-development.md"
+quote = "Anything under $50 can be purchased without permission as long as it supports professional development goals."
+[[question.source]]
+page = "company-policies/expenses.md"
+quote = "which do not require approval"
+
+[[question]]
+id = "civicactions-second-half-pay"
+ask = "I'm in the US. When does the money for the second half of the month arrive?"
+answer = "On the 10th of the following month, or the business day before if that is a weekend or holiday."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "employee-benefits/us-compensation.md"
+quote = "on the 10th day of the following month for the second"
+
+[[question]]
+id = "civicactions-us-technology"
+ask = "I'm a US employee with a company laptop. How much do I get each year for internet and phone?"
+answer = "820 US dollars a year, as the technology stipend, as of January 1, 2026."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "employee-benefits/us-tech-stipend.md"
+quote = "as of January 1, 2026 is $820 USD for team members who are issued managed devices"
+
+[[question]]
+id = "civicactions-pager"
+ask = "I'm a software engineer, and a client needs me reachable at night for the whole quarter. Is there extra pay?"
+answer = "Yes, 2,000 dollars per fiscal quarter for eligible salaried exempt employees whose job does not normally include it, in a 24x7 rotation of at least 30 days in a row."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "employee-benefits/on-call-stipend.md"
+quote = "The on-call stipend amount is $2000 per fiscal quarter"
+
+[[question]]
+id = "civicactions-yesterdays-hours"
+ask = "I forgot to log my hours yesterday. Until what time today can I still do it?"
+answer = "10:00 AM local time on the following business day. After that they count as late."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "company-policies/timekeeping-policies.md"
+quote = "Timesheets not entered by 10:00 AM local time the following business day are considered late."
+
+[[question]]
+id = "civicactions-friend-died"
+ask = "I'm employed in Canada and a close friend has died. Can I take paid time off?"
+answer = "Yes, up to 7 days of paid bereavement leave."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "employee-benefits/canada-benefits-policy.md"
+quote = "team members may use up to 7 days of paid bereavement leave for the death of a close friend"
+
+# The handbook says that a 401(k) plan exists, but not whether the company adds anything.
+[[question]]
+id = "civicactions-retirement-match"
+ask = "How much does CivicActions add to my 401(k)?"
+answer = "Not found."
+checked_by = "Khang Q. Bui"
+
+# The handbook names parental leave for US employees, but gives no length. It links to another site.
+[[question]]
+id = "civicactions-us-parental"
+ask = "I work in the US. How many weeks of parental leave do I get?"
+answer = "Not found."
+checked_by = "Khang Q. Bui"

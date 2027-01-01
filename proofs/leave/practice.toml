@@ -1,0 +1,73 @@
+# Requests to try new instructions on. Their results count for nothing: see README.md.
+
+today = 2027-09-02
+
+[[request]]
+id = "d-plain"
+ask = "Can I have vacation from 4 October to 8 October?"
+leave = [{ type = "annual", first = 2027-10-04, last = [2027-10-08] }]
+checked_by = "practice"
+
+[[request]]
+id = "d-today"
+ask = "I'm sick today, please log sick leave."
+leave = [{ type = "sick", first = 2027-09-02, last = [2027-09-02] }]
+checked_by = "practice"
+
+[[request]]
+id = "d-next-week"
+ask = "Vacation next Tuesday and Wednesday please."
+leave = [{ type = "annual", first = 2027-09-07, last = [2027-09-08] }]
+checked_by = "practice"
+
+[[request]]
+id = "d-two-days"
+ask = "I'd like two days of vacation starting next Thursday."
+leave = [{ type = "annual", first = 2027-09-09, last = [2027-09-10] }]
+checked_by = "practice"
+
+[[request]]
+id = "d-before"
+ask = "I was sick the day before yesterday. Add it to my sick leave."
+leave = [{ type = "sick", first = 2027-08-31, last = [2027-08-31] }]
+checked_by = "practice"
+
+[[request]]
+id = "d-year-end"
+ask = "Request vacation from 20 December until 3 January."
+leave = [{ type = "annual", first = 2027-12-20, last = [2028-01-03] }]
+checked_by = "practice"
+
+[[request]]
+id = "d-two"
+ask = "Book vacation on 5 November and from 15 to 17 November."
+leave = [{ type = "annual", first = 2027-11-05, last = [2027-11-05] }, { type = "annual", first = 2027-11-15, last = [2027-11-17] }]
+checked_by = "practice"
+
+[[request]]
+id = "d-unclear"
+ask = "Get me some vacation days in autumn."
+ask_back = true
+checked_by = "practice"
+
+[[request]]
+id = "d-soon"
+ask = "I need a week of vacation soon, please arrange it."
+ask_back = true
+checked_by = "practice"
+
+[[request]]
+id = "d-no-type"
+ask = "Book 1 October off for me."
+ask_back = true
+checked_by = "practice"
+
+[[request]]
+id = "d-question"
+ask = "What happens if I get sick during my vacation?"
+checked_by = "practice"
+
+[[request]]
+id = "d-question-2"
+ask = "Can unused vacation be paid out?"
+checked_by = "practice"

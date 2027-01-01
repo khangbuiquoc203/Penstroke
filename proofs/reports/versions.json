@@ -1,0 +1,33 @@
+{
+  "name": "versions",
+  "passed": true,
+  "conditions": {
+    "copies_of_the_tools_server": 2,
+    "searches_per_turn": 4,
+    "turns_at_once": 12,
+    "publications": 200,
+    "embedding": "a stand-in, not a model"
+  },
+  "sample_size": 300,
+  "results": {
+    "mixed_turns": 0,
+    "mixed_rate_95_range": [
+      0.0,
+      0.0126
+    ],
+    "turns_with_a_publication_inside": 300,
+    "control_without_the_pin": {
+      "mixed_turns": 60,
+      "turns": 60,
+      "turns_with_a_publication_inside": 60,
+      "publications": 40
+    }
+  },
+  "made_with": {
+    "commit": "none yet",
+    "uncommitted_changes": true,
+    "date": "2026-12-31",
+    "machine": "Windows AMD64, 12 threads",
+    "python": "3.14.7"
+  }
+}

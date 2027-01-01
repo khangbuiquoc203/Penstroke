@@ -1,0 +1,93 @@
+# Drafted by an agent, then checked by a person. "checked_by" names who confirmed the question,
+# its answer and its pages. See README.md.
+
+[[question]]
+id = "posthog-least-days"
+ask = "What is the smallest number of days I should be away in a year?"
+answer = "At least 25 days, including national holidays."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "people/time-off.md"
+quote = "with an expectation that you take _at least 25 days off a year_, including national holidays"
+
+[[question]]
+id = "posthog-giving-birth"
+ask = "I have been here for eight months and will give birth soon. How long is my paid leave?"
+answer = "12 weeks. If local law gives more, you get that."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "people/time-off.md"
+quote = "| 6 - 12 months     | 12 weeks         | 2 - 3 weeks |"
+
+[[question]]
+id = "posthog-undo-holiday"
+ask = "I booked a holiday but I'm not going any more. How do I undo it?"
+answer = "Write in #team-people-and-ops. Only admins can delete it."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "people/time-off.md"
+quote = "If you decide to cancel your holiday, drop a message in #team-people-and-ops"
+
+[[question]]
+id = "posthog-small-receipt"
+ask = "I bought something for work for $60 with the company card. Do I have to upload the receipt?"
+answer = "No. An itemized receipt is required above 75 dollars."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "people/spending-money.md"
+quote = "All expenses over $75 or £75 must have itemized receipts attached"
+
+[[question]]
+id = "posthog-own-card"
+ask = "I paid for a work tool with my own card by mistake. How long do I have to get the money back?"
+answer = "90 days from the expense, with an itemized receipt and a memo on Brex."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "people/spending-money.md"
+quote = "Claim a reimbursement with an itemized receipt on Brex within 90 days of incurring the expense"
+
+[[question]]
+id = "posthog-chair"
+ask = "What is a reasonable price for a new office chair?"
+answer = "Up to 500 dollars."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "people/spending-money.md"
+quote = "Chair - up to $500"
+
+[[question]]
+id = "posthog-moving-abroad"
+ask = "I'm thinking of moving to another country. When should the company know?"
+answer = "Before you move, ideally a couple of months ahead. Tell the Ops team and your Blitzscale person."
+checked_by = "Khang Q. Bui"
+[[question.source]]
+page = "people/compensation.mdx"
+quote = "Ideally give us a couple of months notice"
+
+# The two pages give different amounts for the same case: four weeks is not one month.
+[[question]]
+id = "posthog-let-go-early"
+ask = "If the company lets me go for poor performance in my second month, how much am I paid?"
+answer = "The pages differ: one says 4 weeks of base salary, the other says 1 month of pay. Both should be named."
+checked_by = "Khang Q. Bui"
+sources_disagree = true
+[[question.source]]
+page = "people/compensation.mdx"
+quote = "If we choose to end your contract, PostHog will pay you 4 weeks' base salary pay"
+[[question.source]]
+page = "people/offboarding.md"
+quote = "If they have been with PostHog for less time, they will receive 1 month of pay."
+
+# The handbook names pets only as a chat channel and in video calls.
+[[question]]
+id = "posthog-pet-insurance"
+ask = "Does PostHog pay for pet insurance?"
+answer = "Not found."
+checked_by = "Khang Q. Bui"
+
+# The handbook describes a nursery scheme, but only for the UK.
+[[question]]
+id = "posthog-us-nursery"
+ask = "I live in the US. Does PostHog help with the cost of childcare?"
+answer = "Not found. The nursery scheme on the benefits page is for the UK only."
+checked_by = "Khang Q. Bui"

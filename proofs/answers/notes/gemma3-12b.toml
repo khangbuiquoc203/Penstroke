@@ -1,0 +1,10 @@
+about = "bf6eb09f661c938d"
+read_by = "an agent"
+checked_by = ""
+
+[wrong]
+civicactions-us-technology = "describes the stipend, but does not give the amount"
+civicactions-retirement-match = "talks about the plan, although the amount is on no page"
+posthog-small-receipt = "says that nothing is paid back without a receipt, and does not answer"
+posthog-let-go-early = "gives the pay of people who stayed longer, and does not say that two pages disagree"
+posthog-us-nursery = "lists other benefits, although the answer is on no page"

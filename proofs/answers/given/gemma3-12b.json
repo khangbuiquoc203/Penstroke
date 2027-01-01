@@ -1,0 +1,1220 @@
+{
+  "model": "gemma3:12b",
+  "prompts": "1",
+  "answers": [
+    {
+      "question": "civicactions-boxing-day",
+      "asked": "I work in Ontario. What happens if Boxing Day is on a Sunday?",
+      "expected": "The office observes the holiday on the following Monday.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "If a holiday falls on a weekend, the Ontario office observes the holiday on the following Monday.",
+          "pages": [
+            "employee-benefits/canada-benefits-policy.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 6.2,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 297,
+            "output_tokens": 34
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2528,
+            "output_tokens": 80
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "civicactions-trip-costs",
+      "asked": "I came home from a client visit today. How long do I have to claim my costs?",
+      "expected": "Five business days after returning.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You should submit expense reports within five business days after returning from a business trip or after incurring the expense(s) S1.",
+          "pages": [
+            "company-policies/expenses.md"
+          ]
+        },
+        {
+          "text": "Expense reports submitted more than 30 days late may not be processed and paid without approval from the Finance Team S1.",
+          "pages": [
+            "company-policies/expenses.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 8.1,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 301,
+            "output_tokens": 32
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1580,
+            "output_tokens": 146
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "civicactions-small-book",
+      "asked": "Can I buy a $40 book for my own learning without asking anyone first?",
+      "expected": "Yes. Under 50 dollars needs no permission if it supports professional development.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Anything under $50 can be purchased without permission as long as it supports professional development goals S14",
+          "pages": [
+            "employee-benefits/professional-development.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 6.4,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 299,
+            "output_tokens": 31
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2532,
+            "output_tokens": 86
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "civicactions-second-half-pay",
+      "asked": "I'm in the US. When does the money for the second half of the month arrive?",
+      "expected": "On the 10th of the following month, or the business day before if that is a weekend or holiday.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "The first pay period is from the first through the fifteenth of the month S1",
+          "pages": [
+            "employee-benefits/us-compensation.md"
+          ]
+        },
+        {
+          "text": "The second pay period is from the sixteenth through the end of the month S1",
+          "pages": [
+            "employee-benefits/us-compensation.md"
+          ]
+        },
+        {
+          "text": "Paychecks are direct deposited on the 10th day of the following month for the second pay period S1",
+          "pages": [
+            "employee-benefits/us-compensation.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 8.1,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 302,
+            "output_tokens": 31
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2594,
+            "output_tokens": 135
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "civicactions-us-technology",
+      "asked": "I'm a US employee with a company laptop. How much do I get each year for internet and phone?",
+      "expected": "820 US dollars a year, as the technology stipend, as of January 1, 2026.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "CivicActions will pay each employee the Technology Stipend once a year in one lump sum S2.",
+          "pages": [
+            "employee-benefits/us-tech-stipend.md"
+          ]
+        },
+        {
+          "text": "The Technology Stipend is for necessary expenditures in the calendar year following the Eligibility Date including reasonable costs that are common for all employees such as computer, internet access, work space, electricity, phone, and other expenses reasonably attributable to their job S3.",
+          "pages": [
+            "employee-benefits/us-tech-stipend.md"
+          ]
+        },
+        {
+          "text": "The Technology Stipend will be paid at the current reimbursement Payment Amount as determined by CivicActions S3.",
+          "pages": [
+            "employee-benefits/us-tech-stipend.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 10.8,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 305,
+            "output_tokens": 37
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3289,
+            "output_tokens": 178
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "civicactions-pager",
+      "asked": "I'm a software engineer, and a client needs me reachable at night for the whole quarter. Is there extra pay?",
+      "expected": "Yes, 2,000 dollars per fiscal quarter for eligible salaried exempt employees whose job does not normally include it, in a 24x7 rotation of at least 30 days in a row.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "The on-call stipend amount is $2000 per fiscal quarter.",
+          "pages": [
+            "employee-benefits/on-call-stipend.md"
+          ]
+        },
+        {
+          "text": "Team members whose work that ordinarily includes operational support or whose position description includes 24x7 support as a responsibility are not eligible for the stipend.",
+          "pages": [
+            "employee-benefits/on-call-stipend.md"
+          ]
+        },
+        {
+          "text": "Stipends are only provided when a client project requires ongoing 24x7 support for one or more systems.",
+          "pages": [
+            "employee-benefits/on-call-stipend.md"
+          ]
+        },
+        {
+          "text": "Stipends will only be offered to eligible employees who are required to participate in a 24x7 support schedule for at least 30 continuous calendar days.",
+          "pages": [
+            "employee-benefits/on-call-stipend.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 11.1,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 307,
+            "output_tokens": 33
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2639,
+            "output_tokens": 214
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "civicactions-yesterdays-hours",
+      "asked": "I forgot to log my hours yesterday. Until what time today can I still do it?",
+      "expected": "10:00 AM local time on the following business day. After that they count as late.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Timesheets not entered by 10:00 AM local time the following business day are considered late S1.",
+          "pages": [
+            "company-policies/timekeeping-policies.md"
+          ]
+        },
+        {
+          "text": "You must submit your time no later than 10:00 am local time on the business day following the last day of the pay period S3.",
+          "pages": [
+            "company-policies/timesheets.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 7.7,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 300,
+            "output_tokens": 35
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2273,
+            "output_tokens": 120
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "civicactions-friend-died",
+      "asked": "I'm employed in Canada and a close friend has died. Can I take paid time off?",
+      "expected": "Yes, up to 7 days of paid bereavement leave.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Eligible team members are entitled to up to 14 days of paid bereavement leave per occurrence for the death of an immediate family member S1.",
+          "pages": [
+            "employee-benefits/canada-benefits-policy.md"
+          ]
+        },
+        {
+          "text": "Team members may use up to 7 days of paid bereavement leave for the death of a close friend as determined by the PeopleOps department S1.",
+          "pages": [
+            "employee-benefits/canada-benefits-policy.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 8.2,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 302,
+            "output_tokens": 34
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1591,
+            "output_tokens": 135
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "civicactions-retirement-match",
+      "asked": "How much does CivicActions add to my 401(k)?",
+      "expected": "Not found.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "CivicActions provides a 401(k) Retirement Plan to help you plan for your financial future S7",
+          "pages": [
+            "employee-benefits/README.md"
+          ]
+        },
+        {
+          "text": "View 401k Plan Documents, Funds & Beneficiary Details: Check your enrollment status on July Services S7",
+          "pages": [
+            "employee-benefits/README.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 7.6,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 298,
+            "output_tokens": 40
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2472,
+            "output_tokens": 114
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "civicactions-us-parental",
+      "asked": "I work in the US. How many weeks of parental leave do I get?",
+      "expected": "Not found.",
+      "kind": "not_found",
+      "given": [],
+      "question_back": null,
+      "seconds": 5.1,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 298,
+            "output_tokens": 31
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2259,
+            "output_tokens": 44
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "clef-new-baby",
+      "asked": "We are having a baby in spring. How much paid time can I take, and by when do I have to use it?",
+      "expected": "12 weeks of paid leave for a full-time employee, taken within a year after the birth.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You can take 12 weeks of paid leave after the birth or adoption of a child S1.",
+          "pages": [
+            "Benefits and Perks/New Parent Leave.md"
+          ]
+        },
+        {
+          "text": "The leave should be taken within a year after the birth or adoption of the child S1.",
+          "pages": [
+            "Benefits and Perks/New Parent Leave.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 8.0,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 308,
+            "output_tokens": 38
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1703,
+            "output_tokens": 136
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "clef-grandmother",
+      "asked": "My grandmother died yesterday. How many days can I be away with pay?",
+      "expected": "Up to three consecutive days.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You can take up to three consecutive days of paid bereavement leave.",
+          "pages": [
+            "Benefits and Perks/Other Protected Absences.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 6.1,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 297,
+            "output_tokens": 34
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2107,
+            "output_tokens": 82
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "clef-course-joined-august",
+      "asked": "I joined in August. How much can I spend on courses this year?",
+      "expected": "2,000 dollars, because people who join after May get a smaller budget in that calendar year.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Each employee has an annual budget of $4,000 which can be spent towards program fees/tuition, tickets, flights, and hotels for industry conferences, classes, mentorship programs, books, programs, videos, or other places that they feel will provide valuable learning experiences.",
+          "pages": [
+            "Benefits and Perks/Continuing Education.md"
+          ]
+        },
+        {
+          "text": "Employees joining the company after the month of May in the calendar year will have their learning budget limited to $2,000.",
+          "pages": [
+            "Benefits and Perks/Continuing Education.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 9.2,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 297,
+            "output_tokens": 32
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2990,
+            "output_tokens": 163
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "clef-after-thanksgiving",
+      "asked": "Do we work on the day after Thanksgiving?",
+      "expected": "No. Thanksgiving Day and the following Friday are both holidays.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Thanksgiving Day and Friday are observed as a holiday.",
+          "pages": [
+            "Benefits and Perks/Holiday List.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 5.9,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 291,
+            "output_tokens": 31
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1975,
+            "output_tokens": 79
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "clef-friend-hired",
+      "asked": "Clef just hired a friend I recommended. What do I get, and when is it paid?",
+      "expected": "5,000 dollars, paid within 90 days of the new person's first day, if the conditions are met. Founders are not eligible.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "We offer a $5,000 referral bonus for any new hire that comes from an employee referral, provided certain conditions are met, to help align company incentives with individual incentives.",
+          "pages": [
+            "Benefits and Perks/Referral Bonuses.md"
+          ]
+        },
+        {
+          "text": "The referral date can’t be earlier than the date the job is posted and the hiring of the referred employee has to happen within 180 days (six months) of the initial referral.",
+          "pages": [
+            "Benefits and Perks/Referral Bonuses.md"
+          ]
+        },
+        {
+          "text": "The referral must represent the candidate’s first contact with Clef, and only the first employee to refer a candidate can get the bonus.",
+          "pages": [
+            "Benefits and Perks/Referral Bonuses.md"
+          ]
+        },
+        {
+          "text": "The referring employee must still be employed by Clef during the hired candidate’s first 30 days of employment, and will be paid within 90 days of the referred employee’s first day.",
+          "pages": [
+            "Benefits and Perks/Referral Bonuses.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 11.3,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 302,
+            "output_tokens": 34
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2428,
+            "output_tokens": 237
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "clef-days-earned",
+      "asked": "I started four months ago. How many vacation days have I earned so far?",
+      "expected": "5 days: 1.25 days for each month of work.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You accrue 1.25 of a day per month of work S1",
+          "pages": [
+            "Benefits and Perks/Vacation and Sick Leave.md"
+          ]
+        },
+        {
+          "text": "Since you've worked for four months, you have accrued 5 days of vacation S1",
+          "pages": [
+            "Benefits and Perks/Vacation and Sick Leave.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 7.3,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 298,
+            "output_tokens": 34
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2976,
+            "output_tokens": 101
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "clef-other-city",
+      "asked": "I want to work from my sister's place in another city for four days. How early do I have to ask?",
+      "expected": "Ask your manager at least two weeks before, ahead of any travel arrangements, and tell the team at least 7 days before.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You need your manager's approval at least two weeks in advance, before you make any travel arrangements S1.",
+          "pages": [
+            "Employment Policies/Working Remotely.md"
+          ]
+        },
+        {
+          "text": "You should give everyone on the team at least 7 days' notice S3.",
+          "pages": [
+            "Employment Policies/Working Remotely.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 8.2,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 307,
+            "output_tokens": 36
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2173,
+            "output_tokens": 136
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "clef-own-insurance",
+      "asked": "I am already insured through my spouse and don't need the company plan. Do I get anything instead?",
+      "expected": "Yes, 25 dollars per month if you waive medical coverage.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Employees who have other medical coverage and choose to waive medical coverage through TriNet receive a medical waiver allowance of $25 per month.",
+          "pages": [
+            "Benefits and Perks/Healthcare and Disability Insurance.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 6.5,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 304,
+            "output_tokens": 33
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2585,
+            "output_tokens": 78
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "clef-retirement",
+      "asked": "Does Clef add money to my 401(k)?",
+      "expected": "Not found.",
+      "kind": "not_found",
+      "given": [],
+      "question_back": null,
+      "seconds": 5.7,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 297,
+            "output_tokens": 35
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 4154,
+            "output_tokens": 39
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "clef-parking",
+      "asked": "Will the company pay for my parking near the office?",
+      "expected": "Not found.",
+      "kind": "not_found",
+      "given": [],
+      "question_back": null,
+      "seconds": 5.4,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 293,
+            "output_tokens": 33
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2735,
+            "output_tokens": 44
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "posthog-least-days",
+      "asked": "What is the smallest number of days I should be away in a year?",
+      "expected": "At least 25 days, including national holidays.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "You should take at least 25 days off a year, including national holidays.",
+          "pages": [
+            "people/time-off.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 6.2,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 297,
+            "output_tokens": 34
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2435,
+            "output_tokens": 78
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "posthog-giving-birth",
+      "asked": "I have been here for eight months and will give birth soon. How long is my paid leave?",
+      "expected": "12 weeks. If local law gives more, you get that.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Anyone at PostHog, regardless of gender, is able to take parental leave.",
+          "pages": [
+            "people/time-off.md"
+          ]
+        },
+        {
+          "text": "Because you have been at PostHog for eight months, you are eligible for 12 weeks of paid maternity leave.",
+          "pages": [
+            "people/time-off.md"
+          ]
+        },
+        {
+          "text": "Parental leave at PostHog is designed to be more generous than your local jurisdiction's legal requirements.",
+          "pages": [
+            "people/time-off.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 9.2,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 302,
+            "output_tokens": 33
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1610,
+            "output_tokens": 181
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "posthog-undo-holiday",
+      "asked": "I booked a holiday but I'm not going any more. How do I undo it?",
+      "expected": "Write in #team-people-and-ops. Only admins can delete it.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Drop a message in #team-people-and-ops and a member of the team will cancel the holiday for you, as only admins can delete holidays.",
+          "pages": [
+            "people/time-off.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 5.9,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 301,
+            "output_tokens": 28
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1818,
+            "output_tokens": 83
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "posthog-small-receipt",
+      "asked": "I bought something for work for $60 with the company card. Do I have to upload the receipt?",
+      "expected": "No. An itemized receipt is required above 75 dollars.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "All expenses over $75 must have itemized receipts attached and memo updated within 14 days of the charge, as this is what our auditors require S2",
+          "pages": [
+            "people/spending-money.md"
+          ]
+        },
+        {
+          "text": "We cannot process any reimbursements without a receipt S4",
+          "pages": [
+            "people/spending-money.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 7.6,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 304,
+            "output_tokens": 32
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2920,
+            "output_tokens": 110
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "posthog-own-card",
+      "asked": "I paid for a work tool with my own card by mistake. How long do I have to get the money back?",
+      "expected": "90 days from the expense, with an itemized receipt and a memo on Brex.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Claim a reimbursement with an itemized receipt on Brex within 90 days of incurring the expense, with a memo (context on what was the expense for and why your Brex wasn't used) S1",
+          "pages": [
+            "people/spending-money.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 7.3,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 306,
+            "output_tokens": 31
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3604,
+            "output_tokens": 96
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "posthog-chair",
+      "asked": "What is a reasonable price for a new office chair?",
+      "expected": "Up to 500 dollars.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "A reasonable price for a new office chair is up to $500.",
+          "pages": [
+            "people/spending-money.md"
+          ]
+        },
+        {
+          "text": "If you want something more expensive, you can pay personally and submit a reimbursement request on Brex for up to the amount above.",
+          "pages": [
+            "people/spending-money.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 7.2,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 293,
+            "output_tokens": 32
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2655,
+            "output_tokens": 106
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "posthog-moving-abroad",
+      "asked": "I'm thinking of moving to another country. When should the company know?",
+      "expected": "Before you move, ideally a couple of months ahead. Tell the Ops team and your Blitzscale person.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "Ideally, you should give the company a couple of months' notice before relocating.",
+          "pages": [
+            "people/compensation.mdx"
+          ]
+        },
+        {
+          "text": "If you are planning on relocating, you need to tell the Ops team and your relevant Blitzscale person in advance.",
+          "pages": [
+            "people/compensation.mdx"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 7.8,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 298,
+            "output_tokens": 31
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 2749,
+            "output_tokens": 119
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "posthog-let-go-early",
+      "asked": "If the company lets me go for poor performance in my second month, how much am I paid?",
+      "expected": "The pages differ: one says 4 weeks of base salary, the other says 1 month of pay. Both should be named.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "If PostHog decides to end your contract after the first 3 months, we will offer you a total of 4 months of base salary.",
+          "pages": [
+            "people/compensation.mdx"
+          ]
+        },
+        {
+          "text": "If you are in a role with a commission/bonus component, you will be paid the amount you are owed as of your last day at PostHog.",
+          "pages": [
+            "people/compensation.mdx"
+          ]
+        },
+        {
+          "text": "If the offboarding is involuntary and due to performance reasons, they will receive 4 months of pay.",
+          "pages": [
+            "people/offboarding.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 9.8,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 302,
+            "output_tokens": 31
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3465,
+            "output_tokens": 164
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "posthog-pet-insurance",
+      "asked": "Does PostHog pay for pet insurance?",
+      "expected": "Not found.",
+      "kind": "not_found",
+      "given": [],
+      "question_back": null,
+      "seconds": 4.4,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 291,
+            "output_tokens": 28
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 1946,
+            "output_tokens": 39
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    },
+    {
+      "question": "posthog-us-nursery",
+      "asked": "I live in the US. Does PostHog help with the cost of childcare?",
+      "expected": "Not found. The nursery scheme on the benefits page is for the UK only.",
+      "kind": "answer",
+      "given": [
+        {
+          "text": "In the US, you'll enroll in benefits through BambooHR and manage your coverage through UnitedHealthcare for medical and Guardian for dental and vision.",
+          "pages": [
+            "people/benefits.md"
+          ]
+        },
+        {
+          "text": "We offer the option to opt in to a Flexible Savings Account (FSA), which is a tax-advantaged account that allows you to contribute pre-tax dollars up to $3,400 per year to be used on out-of-pocket medical expenses.",
+          "pages": [
+            "people/benefits.md"
+          ]
+        },
+        {
+          "text": "Outside of our generous pay and equity, we also offer several other exceptional benefits to our team.",
+          "pages": [
+            "people/benefits.md"
+          ]
+        }
+      ],
+      "question_back": null,
+      "seconds": 10.1,
+      "usage": {
+        "calls": [
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "understand",
+            "input_tokens": 299,
+            "output_tokens": 32
+          },
+          {
+            "model": "gemma3:12b",
+            "failure": null,
+            "purpose": "answer",
+            "input_tokens": 3634,
+            "output_tokens": 179
+          }
+        ],
+        "rounds": 1,
+        "prompts": "1"
+      }
+    }
+  ]
+}

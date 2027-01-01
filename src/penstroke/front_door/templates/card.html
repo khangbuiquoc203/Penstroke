@@ -1,0 +1,61 @@
+<div class="card" data-proposal="{{ card.proposal_id }}" data-hash="{{ card.content_hash }}" data-status="{{ card.status }}">
+  <h3>{{ card.label }}</h3>
+  <dl>
+    <dt>First day</dt><dd>{{ card.starts_on | long_date }}</dd>
+    <dt>Last day</dt><dd>{{ card.ends_on | long_date }}</dd>
+  </dl>
+  <table>
+    <thead><tr><th scope="col">Year</th><th scope="col">Working days</th><th scope="col">Left before</th><th scope="col">Left after</th></tr></thead>
+    <tbody>
+      {% for year in card.years %}
+        <tr><th scope="row">{{ year.year }}</th><td>{{ year.days }}</td><td>{{ year.before }}</td><td>{{ year.after }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if card.status == "proposed" %}
+    {% if "over_balance" in card.flags %}
+      <p class="warning">This is more days than you have left. It will be refused unless that changes.</p>
+    {% endif %}
+    {% if "uses_most_of_balance" in card.flags %}
+      <p class="warning">This uses more than half of the days you have left.</p>
+    {% endif %}
+    {% if "starts_in_past" in card.flags %}
+      <p class="warning">The first day is already past.</p>
+    {% endif %}
+    {% if "long_absence" in card.flags %}
+      <p class="warning">This is a long absence: 10 working days or more.</p>
+    {% endif %}
+    <p>Nothing is recorded until you confirm. You have
+      {% if card.minutes_left >= 60 %}{{ card.minutes_left // 60 }} {{ "hour" if card.minutes_left < 120 else "hours" }}{% else %}{{ card.minutes_left }} {{ "minute" if card.minutes_left == 1 else "minutes" }}{% endif %}
+      to decide, until {{ card.decide_until | long_date }}, {{ card.decide_until.strftime("%H:%M") }}.</p>
+    <p class="choices">
+      <button type="button" data-verdict="reject">Reject</button>
+      <button type="button" data-verdict="approve">Confirm</button>
+    </p>
+    <p class="problem" role="alert"></p>
+  {% elif card.status == "approved" %}
+    <p class="status">You confirmed this. It is being recorded.</p>
+  {% elif card.status == "done" %}
+    <p class="status">Recorded. Your leave is booked.</p>
+  {% elif card.status == "rejected" %}
+    <p class="status">You rejected this. Nothing was recorded.</p>
+  {% elif card.status == "expired" %}
+    <p class="status">The time to decide is over. Nothing was recorded. Please ask again if you still want this.</p>
+  {% else %}
+    <p class="status">Refused. Nothing was recorded.
+    {% if card.reason == "over_balance" %}
+      You did not have enough days left.
+    {% elif card.reason == "overlap" %}
+      You already have leave on at least one of these days.
+    {% elif card.reason == "not_active" %}
+      You are not listed as working here today.
+    {% elif card.reason == "content_mismatch" %}
+      The days in this request are no longer right, for example because a holiday was added. Please ask again.
+    {% elif card.reason == "expired" %}
+      The time to decide was over.
+    {% else %}
+      There was no valid confirmation.
+    {% endif %}
+    </p>
+  {% endif %}
+</div>

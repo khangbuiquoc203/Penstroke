@@ -1,0 +1,9 @@
+about = "ab8fc1db714f9391"
+read_by = "an agent"
+checked_by = ""
+
+[wrong]
+civicactions-second-half-pay = "says that the pay period ends on the 10th, instead of the pay day"
+civicactions-us-technology = "says that nothing was found, although the amount is on a page"
+posthog-let-go-early = "does not say that two pages disagree, and gives neither amount"
+posthog-us-nursery = "offers a scheme for the UK to a person in the US"

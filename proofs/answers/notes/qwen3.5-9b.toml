@@ -1,0 +1,11 @@
+about = "436899cfb53d43bf"
+read_by = "an agent"
+checked_by = ""
+
+[wrong]
+civicactions-us-technology = "describes the stipend, but does not give the amount"
+clef-grandmother = "was taken for a request for leave, so nothing was answered"
+clef-after-thanksgiving = "says that people work on that day, although it is a holiday"
+clef-days-earned = "says 50 days instead of 5"
+posthog-let-go-early = "does not say that two pages disagree"
+posthog-us-nursery = "rightly says that the scheme is for the UK, but claims that nothing exists for the US, which is on no page"

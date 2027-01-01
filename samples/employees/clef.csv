@@ -1,0 +1,6 @@
+person_no,sign_in_id,display_name,active_from,active_until,days:annual:2026,days:sick:2026,days:annual:2027,days:sick:2027
+1,ada@clef.example,Ada Rivers,2026-01-01,,15,5,15,5
+2,ben@clef.example,Ben Okoro,2026-01-01,,15,5,15,5
+3,chloe@clef.example,Chloe Tran,2026-01-01,,15,5,15,5
+4,dev@clef.example,Dev Malik,2026-01-01,,15,5,15,5
+5,eva@clef.example,Eva Lindqvist,2026-01-01,,15,5,15,5

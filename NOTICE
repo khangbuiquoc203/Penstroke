@@ -1,0 +1,20 @@
+Penstroke
+Copyright 2026 The Penstroke Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Sample handbooks are downloaded by a script and are not part of this repository.
+Penstroke is not affiliated with, or endorsed by, the companies that wrote them.
+Penstroke cuts the pages into passages and shows them as plain text.
+
+- Clef handbook, https://github.com/clef/handbook
+  Dedicated to the public domain under CC0 1.0.
+- CivicActions handbook, https://github.com/CivicActions/handbook
+  By CivicActions, Inc. Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- PostHog handbook, https://github.com/PostHog/posthog.com, only the folder contents/handbook
+  Copyright (c) 2020-2025 PostHog Inc. Licensed under the MIT licence, which that repository gives
+  to its /contents/ folder. Read at commit ffe776f1066f. The rest of the repository is not used.
+
+The embedding models are downloaded when an image is built, and are part of that image.
+
+- BAAI/bge-small-en-v1.5, MIT licence, in the ONNX form of Qdrant/bge-small-en-v1.5-onnx-Q

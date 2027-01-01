@@ -1,0 +1,265 @@
+{
+  "name": "search",
+  "passed": true,
+  "conditions": {
+    "rule": "at least 3 more questions than a simpler option",
+    "right": "the right page is among the first 5 passages",
+    "slowest_allowed_ms": 200,
+    "slow_search": "95th percentile, one search at a time, with the question's embedding",
+    "query": "the question as asked, not rewritten by a model"
+  },
+  "sample_size": 24,
+  "results": {
+    "winner": "bge-small",
+    "note": "The same questions chose the winner, so its score may be too good",
+    "options": {
+      "words only": {
+        "right_page_in_first_5": 8,
+        "share": 0.333,
+        "range_95": [
+          0.18,
+          0.533
+        ],
+        "by_handbook": {
+          "clef": "4 of 8",
+          "civicactions": "3 of 8",
+          "posthog": "1 of 8"
+        },
+        "slow_search_ms": 69.7
+      },
+      "bge-small": {
+        "right_page_in_first_5": 23,
+        "share": 0.958,
+        "range_95": [
+          0.798,
+          0.993
+        ],
+        "by_handbook": {
+          "clef": "8 of 8",
+          "civicactions": "8 of 8",
+          "posthog": "7 of 8"
+        },
+        "slow_search_ms": 25.7
+      },
+      "bge-small and words": {
+        "right_page_in_first_5": 18,
+        "share": 0.75,
+        "range_95": [
+          0.551,
+          0.88
+        ],
+        "by_handbook": {
+          "clef": "6 of 8",
+          "civicactions": "5 of 8",
+          "posthog": "7 of 8"
+        },
+        "slow_search_ms": 82.9
+      },
+      "granite-small": {
+        "right_page_in_first_5": 23,
+        "share": 0.958,
+        "range_95": [
+          0.798,
+          0.993
+        ],
+        "by_handbook": {
+          "clef": "8 of 8",
+          "civicactions": "8 of 8",
+          "posthog": "7 of 8"
+        },
+        "slow_search_ms": 27.9
+      },
+      "granite-small and words": {
+        "right_page_in_first_5": 17,
+        "share": 0.708,
+        "range_95": [
+          0.508,
+          0.851
+        ],
+        "by_handbook": {
+          "clef": "5 of 8",
+          "civicactions": "5 of 8",
+          "posthog": "7 of 8"
+        },
+        "slow_search_ms": 79.5
+      }
+    },
+    "place_of_right_page": {
+      "civicactions-boxing-day": {
+        "words only": null,
+        "bge-small": 1,
+        "bge-small and words": 1,
+        "granite-small": 1,
+        "granite-small and words": 1
+      },
+      "civicactions-trip-costs": {
+        "words only": null,
+        "bge-small": 1,
+        "bge-small and words": 4,
+        "granite-small": 1,
+        "granite-small and words": 6
+      },
+      "civicactions-small-book": {
+        "words only": null,
+        "bge-small": 3,
+        "bge-small and words": 7,
+        "granite-small": 1,
+        "granite-small and words": 7
+      },
+      "civicactions-second-half-pay": {
+        "words only": 5,
+        "bge-small": 1,
+        "bge-small and words": 2,
+        "granite-small": 1,
+        "granite-small and words": 1
+      },
+      "civicactions-us-technology": {
+        "words only": 1,
+        "bge-small": 2,
+        "bge-small and words": 1,
+        "granite-small": 1,
+        "granite-small and words": 1
+      },
+      "civicactions-pager": {
+        "words only": null,
+        "bge-small": 3,
+        "bge-small and words": 7,
+        "granite-small": 5,
+        "granite-small and words": null
+      },
+      "civicactions-yesterdays-hours": {
+        "words only": null,
+        "bge-small": 1,
+        "bge-small and words": null,
+        "granite-small": 1,
+        "granite-small and words": 5
+      },
+      "civicactions-friend-died": {
+        "words only": 3,
+        "bge-small": 1,
+        "bge-small and words": 2,
+        "granite-small": 1,
+        "granite-small and words": 1
+      },
+      "clef-new-baby": {
+        "words only": 4,
+        "bge-small": 1,
+        "bge-small and words": 1,
+        "granite-small": 1,
+        "granite-small and words": 1
+      },
+      "clef-grandmother": {
+        "words only": null,
+        "bge-small": 1,
+        "bge-small and words": 3,
+        "granite-small": 1,
+        "granite-small and words": 7
+      },
+      "clef-course-joined-august": {
+        "words only": 6,
+        "bge-small": 1,
+        "bge-small and words": 4,
+        "granite-small": 1,
+        "granite-small and words": 1
+      },
+      "clef-after-thanksgiving": {
+        "words only": null,
+        "bge-small": 4,
+        "bge-small and words": 8,
+        "granite-small": 3,
+        "granite-small and words": 8
+      },
+      "clef-friend-hired": {
+        "words only": null,
+        "bge-small": 5,
+        "bge-small and words": 8,
+        "granite-small": 1,
+        "granite-small and words": 7
+      },
+      "clef-days-earned": {
+        "words only": 2,
+        "bge-small": 1,
+        "bge-small and words": 1,
+        "granite-small": 1,
+        "granite-small and words": 1
+      },
+      "clef-other-city": {
+        "words only": 1,
+        "bge-small": 1,
+        "bge-small and words": 1,
+        "granite-small": 1,
+        "granite-small and words": 1
+      },
+      "clef-own-insurance": {
+        "words only": 1,
+        "bge-small": 1,
+        "bge-small and words": 1,
+        "granite-small": 1,
+        "granite-small and words": 1
+      },
+      "posthog-least-days": {
+        "words only": null,
+        "bge-small": 1,
+        "bge-small and words": 2,
+        "granite-small": 1,
+        "granite-small and words": 2
+      },
+      "posthog-giving-birth": {
+        "words only": 1,
+        "bge-small": 1,
+        "bge-small and words": 1,
+        "granite-small": 1,
+        "granite-small and words": 1
+      },
+      "posthog-undo-holiday": {
+        "words only": 7,
+        "bge-small": 1,
+        "bge-small and words": 1,
+        "granite-small": 1,
+        "granite-small and words": 1
+      },
+      "posthog-small-receipt": {
+        "words only": null,
+        "bge-small": 1,
+        "bge-small and words": 1,
+        "granite-small": 1,
+        "granite-small and words": 1
+      },
+      "posthog-own-card": {
+        "words only": 10,
+        "bge-small": 1,
+        "bge-small and words": 1,
+        "granite-small": 1,
+        "granite-small and words": 1
+      },
+      "posthog-chair": {
+        "words only": null,
+        "bge-small": 1,
+        "bge-small and words": 2,
+        "granite-small": 1,
+        "granite-small and words": 4
+      },
+      "posthog-moving-abroad": {
+        "words only": null,
+        "bge-small": 1,
+        "bge-small and words": 5,
+        "granite-small": 1,
+        "granite-small and words": 2
+      },
+      "posthog-let-go-early": {
+        "words only": null,
+        "bge-small": null,
+        "bge-small and words": null,
+        "granite-small": null,
+        "granite-small and words": null
+      }
+    }
+  },
+  "made_with": {
+    "commit": "none yet",
+    "uncommitted_changes": true,
+    "date": "2026-12-31",
+    "machine": "Windows AMD64, 12 threads",
+    "python": "3.14.7"
+  }
+}

@@ -1,0 +1,5 @@
+person_no,sign_in_id,display_name,active_from,active_until,days:annual:2026,days:sick:2026,days:annual:2027,days:sick:2027
+1,finn@civicactions.example,Finn Harper,2026-01-01,,20,10,20,10
+2,grace@civicactions.example,Grace Obi,2026-01-01,,20,10,20,10
+3,hugo@civicactions.example,Hugo Marin,2026-01-01,,20,10,20,10
+4,iris@civicactions.example,Iris Novak,2026-01-01,,20,10,20,10

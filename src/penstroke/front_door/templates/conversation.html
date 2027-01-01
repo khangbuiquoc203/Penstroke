@@ -1,0 +1,12 @@
+{% extends "signed_in.html" %}
+{% block title %}Conversation · Penstroke{% endblock %}
+{% block content %}
+  <h1>Conversation</h1>
+  {% for turn in turns %}
+    <article>
+      <h2 class="message">{{ turn.message }}</h2>
+      {% include "result.html" %}
+    </article>
+  {% endfor %}
+  {% include "ask.html" %}
+{% endblock %}

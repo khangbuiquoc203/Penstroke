@@ -1,0 +1,7 @@
+<form id="ask" data-conversation="{{ conversation_id }}">
+  <label for="body">Your question</label>
+  <textarea id="body" name="body" rows="3" maxlength="4000" required></textarea>
+  <button type="submit">Send</button>
+  <p id="problem" class="problem" role="alert"></p>
+</form>
+<noscript><p class="problem">This page needs JavaScript to send a question.</p></noscript>
