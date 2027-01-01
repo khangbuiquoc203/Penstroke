@@ -7,6 +7,7 @@ from datetime import date  # noqa: TC003 (the model needs it while running)
 from typing import TYPE_CHECKING, Annotated, Any, Literal
 from uuid import UUID  # noqa: TC003 (the model needs it while running)
 
+from psycopg.rows import dict_row
 from pydantic import BaseModel, StringConstraints
 
 if TYPE_CHECKING:
@@ -19,7 +20,8 @@ if TYPE_CHECKING:
 _GIVEN_UP = "created_at < now() - interval '30 minutes'"
 
 _TURN = f"""
-    SELECT turn_id, body, turn.created_at AT TIME ZONE time_zone AS asked_at,
+    SELECT turn_id, turn.conversation_id, body AS message,
+        turn.created_at AT TIME ZONE time_zone AS asked_at,
         coalesce(kind, CASE WHEN turn.{_GIVEN_UP} THEN 'failed' END) AS kind,
         coalesce(content, '{{}}') AS content
     FROM turn JOIN message USING (company_id, person_no, message_id)
@@ -84,6 +86,7 @@ class Turn:
     """A question and its result, if there is one."""
 
     turn_id: UUID
+    conversation_id: UUID
     message: str
     asked_at: datetime  # where the company is
     kind: str | None  # None while a worker is busy with it
@@ -110,13 +113,13 @@ async def is_finished(database: Database, who: Session, turn_id: UUID) -> bool:
 
 async def _read(database: Database, who: Session, where: str, value: UUID) -> list[Turn]:
     async with database.session(who.company_id, who.person_no) as connection:
-        found = await connection.execute(
+        cursor = connection.cursor(row_factory=dict_row)
+        await cursor.execute(
             f"{_TURN} WHERE {where} ORDER BY turn.created_at, turn_id".encode(), [value]
         )
-        return [_as_turn(*row) for row in await found.fetchall()]
+        return [_as_turn(row) for row in await cursor.fetchall()]
 
 
-def _as_turn(
-    turn_id: UUID, message: str, asked_at: datetime, kind: str | None, content: dict[str, Any]
-) -> Turn:
-    return Turn(turn_id, message, asked_at, kind, Content.model_validate(content))
+def _as_turn(row: dict[str, Any]) -> Turn:
+    row["content"] = Content.model_validate(row["content"])
+    return Turn(**row)

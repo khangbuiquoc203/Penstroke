@@ -1,3 +1,6 @@
 # Line endings must be LF: CRLF breaks shell and SQL files inside containers.
 * text=auto eol=lf
 *.png binary
+# Written by others and kept unchanged.
+src/penstroke/look/kit.css linguist-vendored -diff
+tests/browser/axe.min.js linguist-vendored -diff

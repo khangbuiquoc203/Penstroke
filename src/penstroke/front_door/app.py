@@ -8,6 +8,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ValidationError
+from starlette.exceptions import HTTPException
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.responses import (
     JSONResponse,
     PlainTextResponse,
@@ -19,7 +21,7 @@ from starlette.routing import Mount, Route, Router
 from starlette.staticfiles import StaticFiles
 
 from penstroke.front_door.card import read_cards
-from penstroke.front_door.conversations import list_conversations
+from penstroke.front_door.conversations import read_frame
 from penstroke.front_door.decisions import NewDecision, NoProposalError, NotOpenError, decide
 from penstroke.front_door.limits import LimitReachedError, NoCompanyError
 from penstroke.front_door.messages import NewMessage, NotYoursError, send
@@ -58,6 +60,7 @@ if TYPE_CHECKING:
     from penstroke.front_door.session import Session, Sessions
     from penstroke.front_door.sign_in import SignIn
 
+_LOOK = Path(__file__).parents[1] / "look"
 _LARGEST_REQUEST = 32_000  # bytes. The longest question is 4,000 characters
 
 
@@ -90,7 +93,9 @@ def create_app(parts: FrontDoor) -> ASGIApp:
             Route("/turns/{turn_id:uuid}/citations/{label}", pages.citation),
             Route("/proposals/{proposal_id:uuid}", pages.proposal),
             Route("/proposals/{proposal_id:uuid}/decision", pages.decide, methods=["POST"]),
-            Mount("/static", StaticFiles(directory=Path(__file__).parent / "static")),
+            # Only these files are compressed. A page also holds secrets, and its compressed size
+            # would say something about them (the BREACH attack).
+            Mount("/static", GZipMiddleware(_Files(directory=_LOOK))),
         ],
         default=_nothing_here,
         redirect_slashes=False,
@@ -117,6 +122,14 @@ async def _read[Body: BaseModel](request: Request, form: type[Body]) -> Body | R
 
 async def _nothing_here(scope: Scope, receive: Receive, send: Send) -> None:
     await refuse(scope, 404)(scope, receive, send)
+
+
+class _Files(StaticFiles):
+    async def get_response(self, path: str, scope: Scope) -> Response:
+        try:
+            return await super().get_response(path, scope)
+        except HTTPException:  # a folder, or nothing of this name
+            return refuse(scope, 404)
 
 
 class _Pages:
@@ -153,8 +166,7 @@ class _Pages:
 
     async def home(self, request: Request) -> Response:
         who = session_of(request)
-        conversations = await list_conversations(self._parts.database, who)
-        return show("home.html", who=who, conversations=conversations)
+        return show("home.html", who=who, frame=await read_frame(self._parts.database, who))
 
     async def conversation(self, request: Request) -> Response:
         who, conversation_id = session_of(request), request.path_params["conversation_id"]
@@ -164,6 +176,7 @@ class _Pages:
         return show(
             "conversation.html",
             who=who,
+            frame=await read_frame(self._parts.database, who, conversation_id),
             conversation_id=conversation_id,
             turns=turns,
             cards=await self._cards_of(who, *turns),
@@ -235,12 +248,14 @@ class _Pages:
     async def citation(self, request: Request) -> Response:
         who = session_of(request)
         turn = await read_turn(self._parts.database, who, request.path_params["turn_id"])
-        passages = turn.content.passages if turn else []
+        if turn is None:
+            return refuse(request.scope, 404)
         label = request.path_params["label"]
-        passage = next((passage for passage in passages if passage.label == label), None)
+        passage = next((each for each in turn.content.passages if each.label == label), None)
         if passage is None:
             return refuse(request.scope, 404)
-        return show("citation.html", who=who, passage=passage)
+        frame = await read_frame(self._parts.database, who, turn.conversation_id)
+        return show("citation.html", who=who, frame=frame, turn=turn, passage=passage)
 
     def _callback(self, request: Request) -> str:
         return f"{self._parts.addresses.of(company_of(request))}{CALLBACK}"

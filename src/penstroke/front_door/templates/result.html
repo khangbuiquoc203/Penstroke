@@ -1,3 +1,5 @@
+{% from "icons.html" import icon %}
+{% macro place(passage) %}{{ passage.page_title }}{% if passage.heading and passage.heading != passage.page_title %} › {{ passage.heading }}{% endif %}{% endmacro %}
 <section class="result" aria-live="polite" data-turn="{{ turn.turn_id }}" data-kind="{{ turn.kind or 'working' }}">
 {% if turn.content.balance %}
   <p>Your leave in {{ turn.content.balance.year }}:</p>
@@ -8,7 +10,8 @@
   </ul>
 {% endif %}
 {% if turn.kind is none %}
-  <p class="step">Waiting</p>
+  <p class="working">{{ icon("wait") }}<span class="step">Waiting</span></p>
+  <p class="lost" hidden>Connection lost. Trying again.</p>
 {% elif turn.kind == "answer" %}
   {% for statement in turn.content.statements %}
     <p><span class="text">{{ statement.text }}</span>
@@ -18,36 +21,34 @@
     </p>
   {% endfor %}
   <h3>Sources</h3>
-  <ul class="sources">
+  <ul class="sources" role="list">
     {% for passage in turn.content.passages %}
-      <li><a href="/turns/{{ turn.turn_id }}/citations/{{ passage.label }}">{{ passage.label }}</a>
-        {{ passage.page_title }}{% if passage.heading and passage.heading != passage.page_title %} › {{ passage.heading }}{% endif %}</li>
+      <li><a class="source" href="/turns/{{ turn.turn_id }}/citations/{{ passage.label }}"><b>{{ passage.label }}</b> {{ place(passage) }}</a></li>
     {% endfor %}
   </ul>
 {% elif turn.kind == "passages_only" %}
-  <p>Written answers are not available right now. These parts of the handbook may help.</p>
+  <p class="notice">{{ icon("book") }}<span>Written answers are not available right now. These parts of the handbook may help.</span></p>
   {% for passage in turn.content.passages %}
     <blockquote>
-      <p class="from"><a href="/turns/{{ turn.turn_id }}/citations/{{ passage.label }}">{{ passage.label }}</a>
-        {{ passage.page_title }}{% if passage.heading and passage.heading != passage.page_title %} › {{ passage.heading }}{% endif %}</p>
+      <p><a class="source" href="/turns/{{ turn.turn_id }}/citations/{{ passage.label }}"><b>{{ passage.label }}</b> {{ place(passage) }}</a></p>
       <p class="text">{{ passage.text }}</p>
     </blockquote>
   {% endfor %}
 {% elif turn.kind == "needs_details" %}
-  <p>One more detail is needed:</p>
-  <p class="text">{{ turn.content.question_back }}</p>
+  <div class="notice">{{ icon("ask") }}<div><p>One more detail is needed:</p>
+    <p class="text">{{ turn.content.question_back }}</p></div></div>
 {% elif turn.kind == "proposal" and turn.content.proposal_id in cards %}
   {% with card = cards[turn.content.proposal_id] %}{% include "card.html" %}{% endwith %}
 {% elif turn.kind == "limit_reached" and turn.content.next_possible_on %}
-  <p>You have reached today's limit for leave requests, so none was made. You can ask again on {{ turn.content.next_possible_on | long_date }}.</p>
+  <p class="notice">{{ icon("clock") }}<span>You have reached today's limit for leave requests, so none was made. You can ask again on {{ turn.content.next_possible_on | long_date }}.</span></p>
 {% elif turn.kind == "not_found" and turn.content.balance %}
-  <p>I found nothing more about this in your handbook.</p>
+  <p class="notice">{{ icon("nothing") }}<span>I found nothing more about this in your handbook.</span></p>
 {% elif turn.kind == "not_found" %}
-  <p>I could not find an answer to this in your handbook.</p>
+  <p class="notice">{{ icon("nothing") }}<span>I could not find an answer to this in your handbook. Try other words, or ask about one thing at a time.</span></p>
 {% elif turn.kind == "no_handbook" %}
-  <p>Your company has not published a handbook here yet.</p>
+  <p class="notice">{{ icon("book") }}<span>Your company has not published a handbook here yet. Please tell whoever runs Penstroke in your company.</span></p>
 {% else %}
-  <p>This question failed. Please ask again.</p>
+  <p class="notice bad">{{ icon("alert") }}<span>This question failed. Please ask again.</span></p>
 {% endif %}
 {% if turn.content.left_out %}
   <p class="note">Your message held more than one request. Please ask the rest separately.</p>

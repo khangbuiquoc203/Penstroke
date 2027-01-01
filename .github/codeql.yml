@@ -1,0 +1,3 @@
+# Written by others and compared by hash, so what CodeQL says about it cannot be fixed here.
+paths-ignore:
+  - tests/browser/axe.min.js

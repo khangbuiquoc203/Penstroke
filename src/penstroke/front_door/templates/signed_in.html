@@ -1,12 +1,46 @@
 {% extends "base.html" %}
+{% from "icons.html" import icon %}
 {% block head %}
   <meta name="request-token" content="{{ who.request_token }}">
   <script src="/static/app.js" defer></script>
 {% endblock %}
-{% block header %}
-  <header>
-    <a class="name" href="/">Penstroke</a>
-    <span class="who">{{ who.name }}</span>
-    <button type="button" id="sign-out" class="quiet">Sign out</button>
+{% block layout %}framed{% endblock %}
+{% block frame %}
+  <header class="bar">
+    <button type="button" class="btn" data-variant="ghost" popovertarget="conversations">{{ icon("list") }}Conversations</button>
+    <span class="company">{{ frame.company_name }}</span>
   </header>
+  <nav id="conversations" class="side" popover aria-label="Your conversations">
+    <div class="top">
+      <a class="brand" href="/">Penstroke</a>
+      <span class="company">{{ frame.company_name }}</span>
+    </div>
+    <a class="btn" data-variant="outline" href="/">{{ icon("plus") }}New question</a>
+    <div class="conversations">
+      {% for group in frame.groups %}
+        <h2>{{ group.name }}</h2>
+        <ul role="list">
+          {% for conversation in group.conversations %}
+            <li><a class="past" href="/conversations/{{ conversation.conversation_id }}"{% if conversation.conversation_id == frame.open %} aria-current="page"{% endif %}>{{ conversation.title }}</a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">You have not asked anything yet.</p>
+      {% endfor %}
+    </div>
+    <div class="person">
+      <div>
+        <label for="theme">Appearance</label>
+        <select id="theme" autocomplete="off">
+          <option value="">Same as device</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <div>
+        <span class="who">{{ who.name }}</span>
+        <button type="button" id="sign-out" class="btn" data-variant="ghost" data-size="sm">{{ icon("leave") }}Sign out</button>
+      </div>
+    </div>
+  </nav>
 {% endblock %}

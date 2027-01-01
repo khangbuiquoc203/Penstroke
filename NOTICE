@@ -18,3 +18,49 @@ Penstroke cuts the pages into passages and shows them as plain text.
 The embedding models are downloaded when an image is built, and are part of that image.
 
 - BAAI/bge-small-en-v1.5, MIT licence, in the ONNX form of Qdrant/bge-small-en-v1.5-onnx-Q
+
+The pages use work by others, which is part of this repository.
+
+- Basecoat 1.5.2, https://github.com/hunvreus/basecoat, in src/penstroke/look/kit.css
+  Copyright (c) 2025 Ronan Berder. MIT licence, below.
+  The file also holds parts of Tailwind CSS 4.3.5, https://tailwindcss.com
+  Copyright (c) Tailwind Labs, Inc. MIT licence, below.
+- Lucide 1.98.0, https://lucide.dev, in src/penstroke/front_door/templates/icons.html
+  Copyright (c) 2026 Lucide Icons and Contributors. ISC licence, below.
+- axe-core 4.14.1, https://github.com/dequelabs/axe-core, in tests/browser/axe.min.js
+  Copyright (c) 2015 - 2026 Deque Systems, Inc. Mozilla Public License 2.0,
+  https://www.mozilla.org/MPL/2.0/. Only for tests: no image contains it.
+
+MIT licence:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ISC licence:
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.

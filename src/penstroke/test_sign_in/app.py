@@ -13,21 +13,24 @@ import secrets
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from html import escape
+from pathlib import Path
 from typing import TYPE_CHECKING
 from urllib.parse import parse_qs, urlencode
 
 import jwt
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from starlette.applications import Starlette
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse
-from starlette.routing import Route
+from starlette.routing import Mount, Route
+from starlette.staticfiles import StaticFiles
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
-    from pathlib import Path
 
     from starlette.requests import Request
     from starlette.responses import Response
+    from starlette.types import Scope
 
 CLIENT_ID = "penstroke"
 _CODE_LIFETIME = timedelta(minutes=1)
@@ -35,13 +38,36 @@ _TOKEN_LIFETIME = timedelta(minutes=5)
 _KEY_ID = "test"
 _LARGEST_REQUEST = 10_000  # bytes
 
+_LOOK = Path(__file__).parents[1] / "look"
+# The same rules as at the front door, and nothing of this page is kept either.
+_HEADERS = {
+    "Cache-Control": "no-store",
+    "Content-Security-Policy": (
+        "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
+        "connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+    ),
+}
+
 _PAGE = """<!doctype html>
-<html lang="en"><meta charset="utf-8"><title>Test sign-in</title>
-<meta name="viewport" content="width=device-width">
-<h1>Test sign-in</h1>
-<p><strong>For trying Penstroke only.</strong> There is no password, and these people are invented.
-<p>Continue at <strong>{company}</strong> as:
-<ul>{people}</ul>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Test sign-in</title>
+  <link rel="icon" href="/static/icon.svg">
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/kit.css">
+  <link rel="stylesheet" href="/static/site.css">
+</head>
+<body class="alone">
+  <main>
+    <h1>Test sign-in</h1>
+    <p class="warning"><span><strong>For trying Penstroke only.</strong>
+      There is no password, and these people are invented.</span></p>
+    <p>Continue at <strong>{company}</strong> as:</p>
+    <ul class="people" role="list">{people}</ul>
+  </main>
+</body>
 </html>"""
 
 
@@ -85,8 +111,16 @@ def create_app(address: str, callbacks: Mapping[str, str], people: list[Person])
             Route("/token", service.exchange, methods=["POST"]),
             Route("/jwks", service.show_key),
             Route("/health", lambda _: PlainTextResponse("ok")),
+            Mount("/static", GZipMiddleware(_Files(directory=_LOOK))),
         ]
     )
+
+
+class _Files(StaticFiles):
+    async def get_response(self, path: str, scope: Scope) -> Response:
+        reply = await super().get_response(path, scope)
+        reply.headers["Cache-Control"] = "no-cache"  # kept, but asked each time if it changed
+        return reply
 
 
 class _Service:
@@ -101,13 +135,15 @@ class _Service:
         """Show the people of the company that the front door asks for."""
         if (company := self._company_of(request)) is None:
             return PlainTextResponse("This request is not valid.", 400)
+        asked = escape(str(request.query_params))
         people = "".join(
-            f'<li><a href="/authorize/{person.person_no}?{escape(str(request.query_params))}">'
-            f"{escape(person.name)}</a>"
+            '<li><a class="btn" data-variant="outline" '
+            f'href="/authorize/{person.person_no}?{asked}">'
+            f"{escape(person.name)}</a></li>"
             for person in self._people
             if person.company == company
         )
-        return HTMLResponse(_PAGE.format(company=escape(company), people=people))
+        return HTMLResponse(_PAGE.format(company=escape(company), people=people), headers=_HEADERS)
 
     async def choose(self, request: Request) -> Response:
         """Send the browser back with a code that works once."""

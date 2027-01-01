@@ -1,10 +1,13 @@
 {% extends "signed_in.html" %}
 {% block title %}Conversation · Penstroke{% endblock %}
+{% block layout %}framed talk{% endblock %}
 {% block content %}
-  <h1>Conversation</h1>
+  <h1 class="spoken">Conversation</h1>
   {% for turn in turns %}
-    <article>
-      <h2 class="message">{{ turn.message }}</h2>
+    <article id="turn-{{ turn.turn_id }}">
+      <p class="spoken">You asked:</p>
+      <h2 class="question">{{ turn.message }}</h2>
+      <p class="spoken">Penstroke answered:</p>
       {% include "result.html" %}
     </article>
   {% endfor %}
