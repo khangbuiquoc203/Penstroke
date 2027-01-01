@@ -95,11 +95,14 @@ def test_the_page_does_not_jump_when_the_answer_comes(system: WholeSystem, page:
     _sign_in(page, system)
     _ask(page, "First")
     expect(page.locator(".result")).to_contain_text("15 days")
-    with page.expect_navigation():
-        _ask(page, "Second")
+    for words in ("Second", "Third", "Fourth"):  # a mistake in the place grows with each one
+        expect(page.locator(".result").last).to_contain_text("15 days")
+        with page.expect_navigation():
+            _ask(page, words)
     question = page.locator(".question").last
-    expect(question).to_be_in_viewport()
+    expect(question).to_have_text("Fourth")
     before = _top(question)
+    assert 0 <= before < 150, "the new question is at the top"
     expect(page.locator(".result").last).to_contain_text("15 days")
     assert abs(_top(question) - before) < 2
 
