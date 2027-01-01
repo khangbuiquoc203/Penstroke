@@ -29,6 +29,11 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 - A README with a quick start that CI follows on a clean machine, a guide to check every claim, and our answers to the OpenSSF criteria.
 - `retention run` deletes old data and must run every day. `person forget` and `company remove` delete on request, with an account that can do nothing else.
 - Logs name the first cause of an error, also when several tasks failed together.
+- A new look, built on Basecoat: conversations beside the page, examples to start from, a card that is read in seconds, light and dark, and the same on a phone. A lost connection is shown, and typed text survives the end of a session.
+
+### Fixed
+
+- A file that does not exist under `/static` is now "not found" instead of an internal error.
 
 ### Known limits
 

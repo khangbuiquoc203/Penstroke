@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width">
   <title>{% block title %}Penstroke{% endblock %}</title>
   <link rel="icon" href="/static/icon.svg">
-  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/kit.css">
+  <link rel="stylesheet" href="/static/site.css">
   {% block head %}{% endblock %}
 </head>
-<body>
+<body class="{% block layout %}alone{% endblock %}">
   <a class="skip" href="#content">Skip to content</a>
-  {% block header %}{% endblock %}
-  <main id="content">{% block content %}{% endblock %}</main>
+  {% block frame %}{% endblock %}
+  <main id="content" tabindex="-1">{% block content %}{% endblock %}</main>
 </body>
 </html>

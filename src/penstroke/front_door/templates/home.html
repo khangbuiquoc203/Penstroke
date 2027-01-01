@@ -1,18 +1,13 @@
 {% extends "signed_in.html" %}
 {% block content %}
-  <h1>Ask about your handbook</h1>
+  <div class="start">
+    <h1>Ask about your handbook</h1>
+    <p>You get an answer with its sources. You can also ask for leave, and decide before anything is recorded.</p>
+  </div>
   {% with conversation_id = "" %}{% include "ask.html" %}{% endwith %}
-  <h2>Your conversations</h2>
-  {% if conversations %}
-    <ul class="conversations">
-      {% for conversation in conversations %}
-        <li>
-          <a href="/conversations/{{ conversation.conversation_id }}">{{ conversation.title }}</a>
-          <time datetime="{{ conversation.asked_at.isoformat() }}">{{ conversation.asked_at.strftime("%Y-%m-%d %H:%M") }}</time>
-        </li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p>You have not asked anything yet.</p>
-  {% endif %}
+  <ul class="examples" role="list" aria-label="Examples">
+    {% for example in ["How many vacation days do I get?", "How many days off do I have left?", "What do I do when I am sick?", "I would like next Monday off."] %}
+      <li><button type="button" class="btn" data-variant="outline" data-example>{{ example }}</button></li>
+    {% endfor %}
+  </ul>
 {% endblock %}

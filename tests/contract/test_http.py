@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import re
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta, timezone
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
@@ -12,6 +13,7 @@ import jwt
 import psycopg
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from markupsafe import escape
 from psycopg.types.json import Jsonb
 from starlette.applications import Starlette
 from starlette.responses import JSONResponse
@@ -35,6 +37,7 @@ from tests.browsing import (
     walk_through_sign_in,
 )
 from tests.handbooks import add_company
+from tests.screens import add_turn
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable
@@ -48,6 +51,13 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.usefixtures("clef")
 
 HOSTILE = '<script>alert(1)</script><img src="https://evil.test/x"> https://evil.test'
+
+LOOK = Path(__file__).parents[2] / "src/penstroke/look"
+# Word for word, so that nobody loosens it by accident.
+POLICY = (
+    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; "
+    "form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+)
 
 
 @pytest.fixture
@@ -393,6 +403,72 @@ def test_a_limit_counts_from_midnight_where_the_company_is(database: Database) -
     assert _visit(database, steps) == [202, 202, 429]
 
 
+# The frame around each page
+
+
+def _list_on(page: str) -> list[str]:
+    """Return the headings and titles of the person's list, with a star at the open one."""
+    _, _, rest = page.partition('<nav id="conversations"')
+    own, _, _ = rest.partition("</nav>")
+    lines = re.findall(r'<h2[^>]*>([^<]+)</h2>|<a class="past"([^>]*)>([^<]+)</a>', own)
+    return [heading or title + ("*" if 'aria-current="page"' in rest else "")
+            for heading, rest, title in lines]  # fmt: skip
+
+
+def test_each_page_has_the_company_and_the_own_list(database: Database, clef: UUID) -> None:
+    with psycopg.connect(database.admin) as admin:
+        admin.execute("UPDATE company SET name = %s WHERE slug = 'clef'", [f"Clef {HOSTILE}"])
+        admin.execute("UPDATE company SET name = 'Rival' WHERE slug = 'other'")
+    now = datetime.now(UTC)
+    turn_id = uuid4()
+    add_turn(database, clef, "Older", "not_found", {}, asked_at=now - timedelta(minutes=2))
+    own = add_turn(database, clef, "Newer", "answer", ANSWER, asked_at=now, turn_id=turn_id)
+    add_turn(database, clef, "COLLEAGUE", "not_found", {}, person_no=2)
+
+    async def steps(app: ASGIApp) -> None:
+        visitor = _signed_in(app)
+        for path, expected in {
+            "/": ["Older", "Newer"],
+            own: ["Older", "Newer*"],
+            f"/turns/{turn_id}/citations/S1": ["Older", "Newer*"],
+        }.items():
+            page = (await visitor.get(path)).text
+            assert sorted(_list_on(page)[1:]) == sorted(expected), path
+            assert _list_on(page)[-1] == "Older", "newest first"
+            assert f"Clef {escape(HOSTILE)}" in page
+            assert HOSTILE not in page
+            assert "COLLEAGUE" not in page
+            assert "Rival" not in page
+
+    _visit(database, steps)
+
+
+def test_a_conversation_changes_group_at_midnight_of_the_company(
+    database: Database, clef: UUID
+) -> None:
+    with psycopg.connect(database.admin) as admin:
+        admin.execute("UPDATE company SET time_zone = 'Pacific/Kiritimati' WHERE slug = 'clef'")
+    there = datetime.now(timezone(timedelta(hours=14)))  # a day ahead of most of the world
+    midnight = there.replace(hour=0, minute=0, second=0, microsecond=0)
+    second = timedelta(seconds=1)
+    for title, asked_at in {
+        "First of today": midnight,
+        "Last of yesterday": midnight - second,
+        "Seven days ago": midnight - timedelta(days=7),
+        "Eight days ago": midnight - timedelta(days=7) - second,
+    }.items():
+        add_turn(database, clef, title, "not_found", {}, asked_at=asked_at)
+
+    async def steps(app: ASGIApp) -> str:
+        return (await _signed_in(app).get("/")).text
+
+    assert _list_on(_visit(database, steps)) == [
+        "Today", "First of today",
+        "Last 7 days", "Last of yesterday", "Seven days ago",
+        "Earlier", "Eight days ago",
+    ]  # fmt: skip
+
+
 # Reading
 
 
@@ -532,6 +608,41 @@ def test_a_browser_that_connects_late_sees_the_current_step(database: Database) 
     assert "queued" not in _visit(database, steps)
 
 
+# Files
+
+
+def test_files_are_compressed_and_kept_but_pages_are_not(database: Database) -> None:
+    async def steps(app: ASGIApp) -> None:
+        visitor, accept = _signed_in(app), {"Accept-Encoding": "gzip"}
+        for name in ("kit.css", "site.css", "app.js"):
+            file = await visitor.get(f"/static/{name}", headers=accept)
+            assert file.headers["cache-control"] == "no-cache", "asks each time if it changed"
+            assert file.headers["content-encoding"] == "gzip"
+            again = {**accept, "If-None-Match": file.headers["etag"]}
+            assert (await visitor.get(f"/static/{name}", headers=again)).status_code == 304
+        # A page holds the request token beside text that others can influence.
+        await visitor.ask("a" * 2000)
+        page = await visitor.get("/", headers=accept)
+        assert "content-encoding" not in page.headers
+        assert page.headers["cache-control"] == "no-store"
+
+    _visit(database, steps)
+
+
+def test_files_hold_nothing_but_the_look(database: Database) -> None:
+    assert {path.name for path in LOOK.iterdir()} == {
+        "app.js", "icon.svg", "kit.css", "site.css", "sources.toml", "theme.js",
+    }  # fmt: skip
+
+    async def steps(app: ASGIApp) -> None:
+        stranger = Visitor(app)
+        assert (await stranger.get("/static/kit.css")).status_code == 200
+        for path in ("/static/", "/static/../app.py", "/static/%2e%2e/front_door/app.py"):
+            assert (await stranger.get(path)).status_code in {303, 404}
+
+    _visit(database, steps)
+
+
 # Every reply
 
 
@@ -546,6 +657,7 @@ def test_every_reply_has_the_safety_headers(database: Database) -> None:
         ]  # fmt: skip
         for reply in replies:
             policy = reply.headers["content-security-policy"]
+            assert policy == POLICY
             assert "default-src 'none'" in policy
             assert "script-src 'self'" in policy
             assert "frame-ancestors 'none'" in policy

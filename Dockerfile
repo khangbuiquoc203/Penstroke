@@ -44,6 +44,7 @@ USER penstroke
 FROM part AS front-door
 COPY --from=front-door-libraries /app/.venv .venv
 COPY src/penstroke/front_door src/penstroke/front_door
+COPY src/penstroke/look src/penstroke/look
 CMD ["python", "-m", "penstroke.front_door.main"]
 
 FROM part AS agent-worker
@@ -84,5 +85,6 @@ EOF
 FROM part AS test-sign-in
 COPY --from=test-sign-in-libraries /app/.venv .venv
 COPY src/penstroke/test_sign_in src/penstroke/test_sign_in
+COPY src/penstroke/look src/penstroke/look
 COPY samples/employees samples/employees
 CMD ["python", "-m", "penstroke.test_sign_in.main"]

@@ -1,0 +1,18 @@
+# Files that others wrote, kept here unchanged. A test compares each with its hash.
+# To update one: replace the file, its version and its hash, and look at every screen again.
+
+[[files]]
+file = "src/penstroke/look/kit.css"
+project = "Basecoat"
+version = "1.5.2"
+licence = "MIT"
+address = "https://registry.npmjs.org/basecoat-css/-/basecoat-css-1.5.2.tgz#dist/basecoat.cdn.min.css"
+sha256 = "9a833021fbf975c646535497515c0eb5d20fb0fefd957c7bd99720017a967cac"
+
+[[files]] # only for tests; no image contains it
+file = "tests/browser/axe.min.js"
+project = "axe-core"
+version = "4.14.1"
+licence = "MPL-2.0"
+address = "https://registry.npmjs.org/axe-core/-/axe-core-4.14.1.tgz#axe.min.js"
+sha256 = "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c"

@@ -65,7 +65,9 @@ class Guard:
                 started = True
                 headers = MutableHeaders(scope=message)
                 headers.update(_HEADERS)
-                headers.setdefault("Cache-Control", "no-store")
+                # Files hold nothing personal. The browser keeps them, and asks if they changed.
+                kept = str(scope["path"]).startswith(STATIC)
+                headers.setdefault("Cache-Control", "no-cache" if kept else "no-store")
             await send(message)
 
         try:

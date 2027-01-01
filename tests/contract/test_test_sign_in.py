@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
@@ -13,6 +14,7 @@ from penstroke.core.database import run
 from penstroke.core.errors import RefusedError
 from penstroke.test_sign_in.app import Person, create_app, read_people
 from penstroke.test_sign_in.main import refuse_real_use
+from tests.contract.test_http import POLICY
 
 ROOT = Path(__file__).parent.parent.parent
 CALLBACK = "http://clef.localhost:8080/sign-in/callback"
@@ -40,6 +42,21 @@ def _with_service[Result](steps: Any) -> Any:  # noqa: ANN401
 async def _get_code(http: httpx2.AsyncClient) -> str:
     chosen = await http.get("/authorize/1", params=QUESTION)
     return parse_qs(urlsplit(chosen.headers["location"]).query)["code"][0]
+
+
+def test_its_page_has_the_same_look_and_rules() -> None:
+    async def steps(http: httpx2.AsyncClient) -> None:
+        page = await http.get("/authorize", params=QUESTION)
+        assert page.headers["content-security-policy"] == POLICY
+        assert page.headers["cache-control"] == "no-store"
+        for name in re.findall(r'(?:href|src)="(/static/[^"]+)"', page.text):
+            reply = await http.get(name)
+            assert reply.status_code == 200
+            assert reply.headers["cache-control"] == "no-cache"
+        assert "/static/kit.css" in page.text
+        assert "There is no password" in page.text
+
+    _with_service(steps)
 
 
 @pytest.mark.parametrize(

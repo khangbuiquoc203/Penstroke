@@ -14,6 +14,7 @@
 | `card.py` | Reads proposals for the page, and works out their status |
 | `decisions.py` | Saves a decision and the job for it together |
 | `events.py` | Passes progress on to the browser |
+| `templates/` and [`look/`](../../src/penstroke/look/) | The pages, and the files that they load: a design kit, our layout and our script |
 | `app.py`, `main.py` | The list of paths, and the start |
 
 **A card** shows only what the database holds for the proposal, with a warning for each flag. No text from the model is on it. Its status (open, expired, rejected, being recorded, recorded, refused) is worked out from stored rows each time and never stored itself.
@@ -28,4 +29,7 @@
 
 - **Company and person come from the session only**, and the session's company must match the address. [How sign-in works](../decisions/0018-sign-in.md).
 - **Questions are counted while the company's counter row is locked**, so questions sent at the same moment cannot pass the limit together. The price: one company's questions are saved one after another, which takes milliseconds.
+- **What the browser loads is fixed.** Files come from our own address only, and there is no inline style or script. The design kit is [one unchanged file](../decisions/0022-design-kit.md), and its scripts are not used.
+- **Files are compressed, pages never are**, because pages hold the request token together with text that others can influence.
+- **Our script never builds HTML from text.** It asks for a page that the server has escaped, and takes the part it needs.
 - **Pages are made on the server.** [Why](../decisions/0017-web-interface.md).

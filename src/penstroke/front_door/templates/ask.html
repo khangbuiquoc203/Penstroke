@@ -1,7 +1,11 @@
-<form id="ask" data-conversation="{{ conversation_id }}">
+{% from "icons.html" import icon %}
+<form id="ask" class="ask" data-conversation="{{ conversation_id }}">
   <label for="body">Your question</label>
-  <textarea id="body" name="body" rows="3" maxlength="4000" required></textarea>
-  <button type="submit">Send</button>
+  <div class="line">
+    <textarea id="body" class="textarea" name="body" rows="1" maxlength="4000" required aria-describedby="hint"></textarea>
+    <button type="submit" class="btn">{{ icon("send") }}Send</button>
+  </div>
   <p id="problem" class="problem" role="alert"></p>
+  <p id="hint" class="hint"><span>Enter sends. Shift and Enter starts a new line.</span> <span>Answers can be wrong. Check the source.</span></p>
+  <noscript><p class="problem">This page needs JavaScript to send a question.</p></noscript>
 </form>
-<noscript><p class="problem">This page needs JavaScript to send a question.</p></noscript>

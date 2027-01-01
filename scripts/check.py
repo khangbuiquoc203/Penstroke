@@ -19,7 +19,11 @@ CHECKS: dict[str, list[str]] = {
     "format": ["ruff", "format", "--check", "."],
     "lint": ["ruff", "check", "."],
     "types": ["mypy"],
-    "tests": [PYTHON, "-m", "pytest", "-n", "4", "-m", "not control and not real_model"],
+    "tests": [
+        *(PYTHON, "-m", "pytest", "-n", "4", "-m", "not control and not real_model"),
+        "--ignore=tests/browser",
+    ],
+    "browser": [PYTHON, "-m", "pytest", "-n", "3", "tests/browser"],
     "controls": [PYTHON, "-m", "pytest", "-n", "2", "-m", "control and not real_model"],
     "protocol": [PYTHON, "-m", "proofs.protocol", "--no-save"],
     "locked versions": ["uv", "lock", "--check"],

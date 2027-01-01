@@ -13,7 +13,7 @@ from penstroke.front_door import limits, pages, security, sign_in
 from penstroke.model_gateway.scripted import ScriptedModel, answer, understanding
 from proofs.throwaway import new_database
 from proofs.whole_system import everything_in_background
-from tests.browser.conftest import chrome, page
+from tests.browser.conftest import chrome, unwatched_page
 from tests.browser.test_question import HOSTILE, PEOPLE, _ask, _sign_in, clef
 from tests.contract import test_http
 from tests.handbooks import add_company
@@ -30,7 +30,7 @@ if TYPE_CHECKING:
     from penstroke.model_gateway.gateway import Request
     from proofs.throwaway import Database
 
-__all__ = ["chrome", "clef", "page", "tracing_server"]  # fixtures
+__all__ = ["chrome", "clef", "tracing_server", "unwatched_page"]  # fixtures
 
 pytestmark = pytest.mark.control
 
@@ -138,11 +138,12 @@ def test_without_the_lock_questions_that_arrive_together_pass_the_limit(
 @pytest.mark.parametrize("policy", ["kept", "removed"])
 def test_text_shown_as_html_is_dangerous_only_without_the_content_policy(
     clef: Database,
-    page: Page,
+    unwatched_page: Page,
     monkeypatch: pytest.MonkeyPatch,
     policy: str,
 ) -> None:
     """Escaping is removed in both cases. The policy alone must still stop script and image."""
+    page = unwatched_page
     monkeypatch.setattr(pages._TEMPLATES, "autoescape", False)
     pages._TEMPLATES.cache.clear()  # type: ignore[union-attr]
     if policy == "removed":

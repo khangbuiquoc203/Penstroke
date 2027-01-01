@@ -1,6 +1,6 @@
 # 0017. Pages made on the server, with one small script
 
-- **Status**: accepted
+- **Status**: accepted. The look was decided later, in [0022](0022-design-kit.md)
 - **Date**: 2026-12-31
 - **Decided by**: the building agent, within the choices that the design leaves free. Not yet reviewed by a person
 - **Touches**: the front door, the part to protect most
