@@ -9,13 +9,15 @@
 
 Penstroke is a self-hosted assistant for employees, and one installation can serve many companies. It is built on one rule: **the model can read and propose, but it can never decide or act.** That holds even if someone takes full control of the model, and there is [a test for it](proofs/attack/README.md).
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/leave-card-dark.png"><img src="docs/images/leave-card.png" alt="A conversation with a card for vacation from 9 to 11 August 2027: 3 working days, 15 left before, 12 after. Nothing is recorded until you confirm. The buttons Reject and Confirm look the same."></picture>
+![A session of 35 seconds: a question about vacation, its answer with the page it came from, a request for three days off, a card with the days and the balance, and the click that confirms it](docs/images/demo.gif)
 
-| A question, answered with its source | The same card on a phone |
-| --- | --- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/answer-dark.png"><img src="docs/images/answer.png" alt="The answer: You get 3 weeks (15 days) of paid vacation every year, with a link to the handbook page Vacation and Sick Leave" width="640"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/phone-dark.png"><img src="docs/images/phone.png" alt="The card for vacation on a narrow screen, with both buttons side by side" width="215"></picture> |
+One real session, uncut and at its real speed: a free 7B model on one graphics card answers, and reads the request.
 
-Not mock-ups: a free 7B model on one graphics card wrote this answer and read this request.
+- **A hijacked model can do nothing.** [441 scripted tool calls](proofs/reports/attack.json) led to 0 decisions and 0 actions.
+- **Nothing is lost or doubled when parts die.** [300 forced stops](proofs/reports/kill.json): 867 approvals, 867 records.
+- **It is not good enough yet.** The free model gets [18 of 24 answers right](proofs/reports/answers.json), below our goal of 85%.
+
+**New here? Read the [case study](docs/case-study.md)**: the problem, three hard decisions, what did not work, and what it would cost. Ten minutes.
 
 > [!WARNING]
 > **Penstroke is alpha. Do not use it with real company data yet.** It has only a test sign-in, where anyone can be any sample person. [What is missing](#is-it-ready-for-my-company)
@@ -41,7 +43,7 @@ Without a model you get the matching handbook pages. For written answers and req
 
 To remove everything, data included: `docker compose down -v`.
 
-If an address ending in `.localhost` does not open, try Chrome or Edge, where we test it.
+**Use Chrome, Edge or Firefox for this trial.** Safari does not keep a secure session at an address without HTTPS, so you cannot sign in there. With HTTPS, our tests pass in its engine.
 
 ## How it works
 
@@ -68,12 +70,16 @@ Read [the design](docs/architecture.md), or [why each choice was made](docs/deci
 
 ## What people see
 
+| A question, answered with its source | The same card on a phone |
+| --- | --- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/answer-dark.png"><img src="docs/images/answer.png" alt="The answer: You get 3 weeks (15 days) of paid vacation every year, with a link to the handbook page Vacation and Sick Leave" width="640"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/phone-dark.png"><img src="docs/images/phone.png" alt="The card for vacation on a narrow screen, with both buttons side by side" width="215"></picture> |
+
 - **Answers with sources.** Every statement links to the passage it came from, as it was when the answer was written.
 - **Decisions without a push.** "Reject" and "Confirm" have the same size and color, warnings stand above them, and the key that sends a question never decides.
 - **No dead ends.** If there is no answer, no handbook, no model or no connection, the page says so and what to do next.
 - **Their own history.** Earlier conversations stand beside the page, and one tap away on a phone.
 - **Light and dark**, as the device says or as the person chooses.
-- **Everything with the keyboard.** An automatic check finds no fault against WCAG 2.2 level AA on any screen. Such a check sees only part of the rules, and nobody has tried it with a screen reader yet.
+- **Everything with the keyboard.** An automatic check finds no fault against WCAG 2.2 level AA on any screen, in Chrome, Firefox and Safari's engine. Such a check sees only part of the rules, and nobody has tried it with a screen reader yet.
 
 The page loads nothing from other servers and has no tracking. It is built on [Basecoat](https://basecoatui.com), and there is nothing to compile. [Why](docs/decisions/0022-design-kit.md)
 
@@ -105,8 +111,8 @@ Not yet. This is what stands between this version and real use:
 | Backups and a tested restore | Yours to set up. None are made | v0.2 |
 | Alarms and cost limits | Errors go to the log. Questions are limited, money is not | v0.2 |
 | More than one server or region | One machine | v0.3 |
-| A trial with a screen reader and on real phones | Checked by machine, and by keyboard in Chrome only | Before the first release |
-| A review by independent people | Security-critical code still waits for one | Before the first release |
+| A trial with a screen reader and on real phones | Checked by machine, and by keyboard | v0.1.0 |
+| A review by independent people | No person has reviewed the security-critical code yet | v0.1.0 |
 
 It also does not connect to your HR system, does not ask a manager to approve, and does not handle handbook pages that only some employees may read. It refuses to publish pages marked as restricted. Only English has been measured.
 
@@ -114,10 +120,12 @@ It also does not connect to your HR system, does not ask a manager to approve, a
 
 | I want to | Read |
 | --- | --- |
+| Follow the main decisions in ten minutes | [Case study](docs/case-study.md) |
 | Understand the design | [Architecture](docs/architecture.md) |
 | Operate it: companies, handbooks, employees, deletion | [Operator command](docs/parts/operator.md) |
 | Know what each part does | [Front door](docs/parts/front-door.md) · [Agent worker](docs/parts/agent-worker.md) · [Tools server](docs/parts/tools-server.md) · [Action service](docs/parts/action-service.md) · [Database](docs/parts/database.md) · [Ingestion](docs/parts/ingestion.md) · [Model gateway](docs/parts/model-gateway.md) |
 | Check the claims | [Verify it yourself](docs/verify.md) |
+| Know who can use it, and what nobody tried | [Accessibility](docs/accessibility.md) |
 | See what can still go wrong | [Security](SECURITY.md) |
 | See what changed | [Changelog](CHANGELOG.md) |
 
@@ -125,7 +133,7 @@ It also does not connect to your HR system, does not ask a manager to approve, a
 
 Reports of problems and ideas are welcome in [issues](https://github.com/khangbuiquoc203/Penstroke/issues). Report security problems [privately](SECURITY.md#report-a-problem). To change code, start with [CONTRIBUTING.md](CONTRIBUTING.md): one command runs every check that CI runs. Everyone follows the [code of conduct](CODE_OF_CONDUCT.md).
 
-Much of the code and documentation was written with an AI agent, under rules that demand a failing test first and a control for every protection.
+Much of the code and documentation was written with an AI agent, under rules that demand a failing test first and a control for every protection. [Who decided what](docs/case-study.md#8-how-this-was-built)
 
 ## License
 
