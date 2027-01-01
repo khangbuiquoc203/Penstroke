@@ -28,7 +28,7 @@ docker compose up -d --wait
 docker compose run --rm ops penstroke samples load
 ```
 
-Open **<http://clef.localhost:8080>**, choose Ada Rivers, and ask: *How many vacation days do I get?*
+Open **<http://clef.localhost:8080>**, choose Ada Rivers, and ask: *How many vacation days do I get?* On a clean GitHub machine, these steps and the first result [took 68 seconds](https://github.com/khangbuiquoc203/Penstroke/actions/workflows/quickstart.yml).
 
 Without a model you get the matching handbook pages. For written answers and requests for leave, choose one:
 
