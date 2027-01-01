@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 FOLDER = Path(__file__).parent / "reports"
+WRITTEN_BY_PROOFS = ("proofs/reports/", "proofs/answers/given/", "proofs/answers/notes/")
 _Z_95 = 1.959964  # standard normal value for a two-sided 95% range
 
 
@@ -47,11 +48,22 @@ class Report:
         return path
 
 
+def open_changes() -> str:
+    """Return what is not committed, apart from what the proofs themselves write."""
+    return _git(
+        "status",
+        "--porcelain",
+        "--",
+        ":/",
+        *(f":(top,exclude){path}" for path in WRITTEN_BY_PROOFS),
+    )
+
+
 def _origin() -> dict[str, Any]:
     """Describe the code and machine, without naming the computer or its user."""
     return {
         "commit": _git("rev-parse", "HEAD") or "none yet",
-        "uncommitted_changes": bool(_git("status", "--porcelain")),
+        "uncommitted_changes": bool(open_changes()),
         "date": datetime.now(UTC).date().isoformat(),
         "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} threads",
         "python": platform.python_version(),

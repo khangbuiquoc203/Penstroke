@@ -1,6 +1,13 @@
 # One installation on one machine. Each part is added here when it is built.
 name: penstroke
 
+# Our parts need no right of an administrator, and write nothing but their keys and the database.
+x-locked: &locked
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
 services:
   database:
     image: pgvector/pgvector:1.0.0-pg18@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
@@ -28,6 +35,7 @@ services:
 
   # Makes the key for turn credentials, on the first start only.
   keys:
+    <<: *locked
     image: penstroke-ops
     build: &ops
       context: .
@@ -39,6 +47,7 @@ services:
     network_mode: none
 
   migrate:
+    <<: *locked
     image: penstroke-ops
     build: *ops
     command: [penstroke, migrate]
@@ -49,6 +58,7 @@ services:
         condition: service_healthy
 
   tools-server:
+    <<: *locked
     image: penstroke-tools-server
     build:
       context: .
@@ -75,6 +85,7 @@ services:
   # Open http://clef.localhost:8080 after `penstroke samples load`. With --all, civicactions and
   # posthog work too.
   front-door:
+    <<: *locked
     image: penstroke-front-door
     build:
       context: .
@@ -104,6 +115,7 @@ services:
     restart: unless-stopped
 
   agent-worker:
+    <<: *locked
     image: penstroke-agent-worker
     build:
       context: .
@@ -130,6 +142,7 @@ services:
 
   # The only part that records leave. It reaches the database and nothing else.
   action-service:
+    <<: *locked
     image: penstroke-action-service
     build:
       context: .
@@ -144,6 +157,7 @@ services:
 
   # Lets anyone be any sample person, without a password. It refuses to start for a real address.
   test-sign-in:
+    <<: *locked
     image: penstroke-test-sign-in
     build:
       context: .
@@ -159,6 +173,7 @@ services:
 
   # The operator command: docker compose run --rm ops penstroke check walls
   ops:
+    <<: *locked
     image: penstroke-ops
     build: *ops
     profiles: [ops]

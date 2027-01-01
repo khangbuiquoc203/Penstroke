@@ -21,6 +21,7 @@ from proofs.fake_embedding import FakeEmbedder
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator
+    from pathlib import Path
 
     from starlette.types import ASGIApp
 
@@ -60,10 +61,17 @@ def open_socket() -> tuple[socket.socket, int]:
 
 
 @asynccontextmanager
-async def serve(app: ASGIApp, at: socket.socket | None = None) -> AsyncIterator[str]:
+async def serve(
+    app: ASGIApp, at: socket.socket | None = None, certificate: Path | None = None
+) -> AsyncIterator[str]:
     """Serve an application on this machine only, and return its address."""
     config = uvicorn.Config(
-        app, port=0, log_config=None, lifespan="auto", timeout_graceful_shutdown=1
+        app,
+        port=0,
+        log_config=None,
+        lifespan="auto",
+        timeout_graceful_shutdown=1,
+        ssl_certfile=certificate,
     )
     server = uvicorn.Server(config)
     running = asyncio.create_task(server.serve([at] if at else None))

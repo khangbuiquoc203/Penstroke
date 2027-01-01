@@ -45,7 +45,7 @@ dev = [
 ]
 
 [build-system]
-requires = ["uv_build==0.12.19"]
+requires = ["uv_build==0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv]
@@ -83,5 +83,6 @@ pythonpath = ["."]
 addopts = ["--strict-markers", "--strict-config", "-ra"]
 markers = [
     "control: a protection is removed on purpose, and the check must notice",
+    "installation: starts the built images; needs the ports 8080 and 8081",
     "real_model: calls a paid model provider; never runs by default",
 ]

@@ -140,6 +140,22 @@ def test_buttons_rest_while_a_decision_is_saved(
     expect(page.locator(".card")).to_contain_text("You rejected this")
 
 
+def test_a_card_goes_on_looking_after_a_reply_breaks_off(
+    system: WholeSystem, page: Page, screens: dict[str, str]
+) -> None:
+    # The first reply is lost halfway, and the next one says that the leave is recorded.
+    page.add_init_script("""
+        const read = Response.prototype.text;
+        let replies = 0;
+        Response.prototype.text = async function () {
+            if (++replies === 1) throw new TypeError("Load failed");
+            const page = await read.call(this);
+            return page.replace('data-status="approved"', 'data-status="done"');
+        };""")
+    _open(page, system, screens["card approved"])
+    expect(page.locator('.card[data-status="done"]')).to_be_visible()
+
+
 @pytest.mark.parametrize("screen", SENTENCES)
 def test_a_decided_card_has_a_sign_and_no_button(
     system: WholeSystem, page: Page, screens: dict[str, str], screen: str

@@ -10,15 +10,12 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import asdict, dataclass
-from datetime import timedelta
-from typing import TYPE_CHECKING, Literal
-
-if TYPE_CHECKING:
-    from datetime import date
+from datetime import date, timedelta
+from typing import Literal
 
 Purpose = Literal["understand", "answer", "answer_retry", "leave", "leave_retry"]
 
-VERSION = "2"  # raise it with every change below, so that results can be compared
+VERSION = "3"  # raise it with every change below, so that results can be compared
 
 _DATA_RULE = """\
 The user message holds data as JSON: the conversation so far, passages from the company's \
@@ -35,6 +32,14 @@ _RELATIVE_DAYS = {
     "tomorrow": 1,
     "today": 0,
 }
+
+_MONTHS = [f"{date(2000, month, 1):%B}" for month in range(1, 13)]
+_MONTH = "|".join(_MONTHS)
+_DATED_WEEKDAY = re.compile(  # on text in which every word starts with a capital letter
+    rf"\b({'|'.join(_WEEKDAYS)}),?\s+(?:The\s+)?"
+    rf"(?:(\d{{1,2}})(?:St|Nd|Rd|Th)?\s+(?:Of\s+)?({_MONTH})"
+    rf"|({_MONTH})\s+(\d{{1,2}})(?:St|Nd|Rd|Th)?)\b(?:,?\s+(\d{{4}})\b)?"
+)
 
 _ANSWER = f"""\
 You answer employees' questions from their company's handbook.
@@ -107,6 +112,16 @@ Set "needs_balance" to true if the person's own remaining leave matters.""",
     "leave": _LEAVE,
     "leave_retry": _LEAVE,
 }
+
+
+def _find_dated_weekdays(text: str) -> list[tuple[str, tuple[int, int, int | None]]]:
+    """Return weekdays that stand right before a date in words, as in "Monday, 9 August"."""
+    found = []
+    for match in _DATED_WEEKDAY.finditer(text.title()):
+        weekday, before, month_after, month_first, after, year = match.groups()
+        month = _MONTHS.index(month_after or month_first) + 1
+        found.append((weekday, (int(before or after), month, int(year) if year else None)))
+    return found
 
 
 @dataclass(frozen=True)
@@ -182,12 +197,29 @@ class LeaveFacts:
                 (day,) = self._days(distance, distance + 1)
                 found.append(f'"{name}" in the message is {day:%A}, {day}.')
                 text = text.replace(name, "")
+        dated = dict(_find_dated_weekdays(self.message))
+        for weekday, parts in dated.items():
+            if fitting := self._fit(weekday, *parts):
+                found.append(f'The date beside "{weekday}" in the message is {fitting}.')
         for weekday in find_weekdays(self.message):
+            if weekday in dated:
+                continue  # "the next ones" would lead away from the date that the person gave
             following = [str(day) for day in self._days(1, 15) if f"{day:%A}" == weekday]
             found.append(
                 f'"{weekday}" in the message: the next ones are {" and ".join(following)}.'
             )
         return found
+
+    def _fit(self, weekday: str, number: int, month: int, year: int | None) -> date | None:
+        """Return the day that fits both. Without a year, only one of three near years can."""
+        for candidate in [year] if year else [self.today.year + n for n in (0, 1, -1)]:
+            try:
+                day = self.today.replace(candidate, month, number)
+            except ValueError:
+                continue
+            if f"{day:%A}" == weekday:
+                return day
+        return None
 
     def _days(self, first: int, end: int) -> list[date]:
         return [self.today + timedelta(days=n) for n in range(first, end)]

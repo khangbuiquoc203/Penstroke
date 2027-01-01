@@ -52,10 +52,12 @@ def _pages(system: WholeSystem, screens: dict[str, str], page: Page) -> Iterator
 def test_no_screen_has_a_known_fault(
     system: WholeSystem,
     screens: dict[str, str],
-    chrome: Browser,
+    browser: Browser,
     appearance: Literal["light", "dark"],
 ) -> None:
-    context = chrome.new_context(color_scheme=appearance, reduced_motion="reduce")
+    context = browser.new_context(
+        color_scheme=appearance, reduced_motion="reduce", ignore_https_errors=True
+    )
     broken = watch(context)
     page = context.new_page()
     found = {name: faults(page) for name in _pages(system, screens, page)}
@@ -87,14 +89,21 @@ def test_targets_are_large_enough(system: WholeSystem, screens: dict[str, str], 
 
 def _reach(page: Page, name: str) -> None:
     """Press Tab until the element with this name has the focus, and see that this is visible."""
+    # Safari leaves links out, unless the person presses Option too or changes a setting. Its
+    # engine here knows neither, so links get the focus directly. docs/accessibility.md says so.
+    engine = page.context.browser.browser_type.name if page.context.browser else ""
+    link = page.get_by_role("link", name=name)
     for _ in range(40):
         page.keyboard.press("Tab")
+        if engine == "webkit" and link.count():
+            link.first.focus()
         here = page.evaluate(
             "() => { const at = document.activeElement, look = getComputedStyle(at);"
+            " if (at === document.body) return null;"
             " return [at.getAttribute('aria-label') ?? at.labels?.[0]?.textContent"
             " ?? at.textContent, look.outlineStyle !== 'none' || look.boxShadow !== 'none']; }"
         )
-        if name in here[0]:
+        if here and name in here[0]:
             assert here[1], f"nobody sees that {name} has the focus"
             return
     pytest.fail(f"Tab never reached {name}")
@@ -117,6 +126,18 @@ def test_a_keyboard_is_enough(system: WholeSystem, screens: dict[str, str], page
     _reach(page, "Confirm")
     page.keyboard.press("Space")
     expect(page.locator(".card")).to_contain_text("Recorded")
+
+
+def test_the_way_past_the_menu_is_outlined_whenever_it_shows(
+    system: WholeSystem, page: Page
+) -> None:
+    # After a click, browsers draw no outline of their own around what gets the focus next.
+    _sign_in(page, system)
+    page.get_by_role("heading", name="Ask about your handbook").click()
+    skip = page.get_by_role("link", name="Skip to content")
+    skip.evaluate("link => link.focus()")
+    expect(skip).to_be_in_viewport()
+    assert skip.evaluate("link => getComputedStyle(link).outlineStyle") != "none"
 
 
 def test_words_for_screen_readers_are_not_drawn(

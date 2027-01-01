@@ -38,3 +38,21 @@ Known limits are described in [section 5.4 of the design](docs/architecture.md#5
 | Advisory | Library | Why we accept it for now |
 | --- | --- | --- |
 | [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9), moderate | Pillow, which `fastembed` brings along | A crafted image can crash a program that calls Pillow's `ImageMath`. Penstroke handles text only, and neither it nor `fastembed` 0.10.1 calls `ImageMath`. No fixed version existed on 2026-12-31. The check fails again when one does |
+
+## Known problems in our images
+
+A scan on 2027-01-01 found 9 serious problems in the system packages of our images: all "high", none critical, and none with a fix from Debian. [The scan](proofs/reports/images.json) runs every week and fails as soon as one has a fix. [Why we use this base](docs/decisions/0023-images.md)
+
+"Loaded" says whether our running parts have the library in memory. We read each description; nobody has tried to use these problems against Penstroke.
+
+| Problem | Where | Used by Penstroke |
+| --- | --- | --- |
+| CVE-2026-120664 | OpenSSL | Loaded. Only for programs that accept faulty certificates on purpose. We never do |
+| CVE-2026-72896 | OpenSSL | Loaded. Only for encryption with CCM keys that the program sets up itself. We do not |
+| CVE-2026-146837 | C library | Loaded. Needs control over the part's environment, and a function for translated messages that we do not call |
+| CVE-2026-146838 | C library | Loaded. Only for two old character sets for Yiddish and Vietnamese. We use UTF-8 |
+| CVE-2026-95619, CVE-2026-102010 | C++ library | Loaded by the search model's runtime. Unknown whether that runtime calls the two functions |
+| CVE-2026-54369, CVE-2026-54370 | File permissions (`libacl`) | Not loaded |
+| CVE-2025-69720 | `infocmp`, a program for terminals | Never started |
+
+**The database image** comes ready-made from pgvector. It has 43 different serious problems, and for three of them (CVE-2026-84243, CVE-2026-136270 and CVE-2026-150246) Debian has fixes that the publisher had not built in on 2027-01-01. No port of the database is open to the outside, and only our own parts reach it. We take the next image when it appears.
