@@ -130,3 +130,45 @@ def test_these_checks_notice_mistakes() -> None:
     assert broken_links(page, '<img src="a.png"><source srcset="b.png">') == ["a.png", "b.png"]
     assert "two options" in missing_in_decision("## Options\n\n| One |\n| --- |\n| A |\n")
     assert PRIVATE.search("see specs/001") and PRIVATE.search("(FR-012)")  # noqa: PT018
+
+
+CASE_STUDY = (ROOT / "docs/case-study.md").read_text(encoding="utf-8")
+KINDS = {"measured", "price", "assumed"}
+
+
+def problems_of_estimate(text: str) -> list[str]:
+    """Return the inputs of the estimate that do not say where they come from."""
+    table = text.partition("| Kind | Source |\n")[2].partition("\n\n")[0].splitlines()[1:]
+    found = [] if table else ["no table"]
+    for row in table:
+        name, *_, kind, source = [cell.strip() for cell in row.strip("|").split(" | ")]
+        if kind not in KINDS or not source:
+            found.append(name)
+        elif kind == "measured" and not LINK.findall(source):
+            found.append(f"{name}: no report")
+        elif kind == "price" and not (
+            LINK.findall(source) and re.search(r"\d{4}-\d{2}-\d{2}", source)
+        ):
+            found.append(f"{name}: no link and date")
+    return found
+
+
+def test_the_case_study_takes_ten_minutes_and_is_complete() -> None:
+    assert len(CASE_STUDY.split()) <= 2000
+    chapters = re.findall(r"^## (\d)\. ", CASE_STUDY, re.MULTILINE)
+    assert chapters == [str(number) for number in range(1, 9)]
+    for decision in CASE_STUDY.partition("## 4.")[2].partition("## 5.")[0].split("\n### ")[1:]:
+        assert "| --- |" in decision
+        assert "**Best argument against.**" in decision
+
+
+def test_every_input_of_the_estimate_says_where_it_comes_from() -> None:
+    assert problems_of_estimate(CASE_STUDY) == []
+
+
+@pytest.mark.control
+def test_an_input_without_a_source_is_noticed() -> None:
+    head = "| Input | Low | Kind | Source |\n| --- | --- | --- | --- |\n"
+    rows = "| a | 1 | price | [x](https://x.test) |\n| b | 1 | measured | no link |\n"
+    rows += "| c | 1 | guess | x |"
+    assert problems_of_estimate(head + rows) == ["a: no link and date", "b: no report", "c"]
